@@ -20,6 +20,9 @@ python3 scripts/write_bridge_metrics.py --check "$ROOT/evidence/metrics/bridge_t
 echo "== python3 compile =="
 python3 -m py_compile scripts/*.py
 
+echo "== unit tests =="
+python3 -m unittest discover -s tests -p 'test_*.py'
+
 echo "== dry-run pipelines =="
 bash pipelines/cosmos_bridge/run_inference.sh --dry-run --input "$ROOT/tests/fixtures/bridge_test_13"
 bash pipelines/dreamgen_gr00t/run_all.sh --dry-run --fixture "$ROOT/tests/fixtures/dreamgen"

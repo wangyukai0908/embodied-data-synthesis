@@ -263,7 +263,16 @@ bash pipelines/cosmos_bridge/run_inference.sh \
    - `nvidia/Cosmos-Predict2-2B-Sample-Action-Conditioned` → `model-480p-4fps.pt`
    - `nvidia/Cosmos-Predict2-2B-Video2World` → `tokenizer/tokenizer.pth`
 3. Apply the two patches in this repo (see above).
-4. Run upstream `examples/video2world_action.py` (parameters in `pipelines/cosmos_bridge/README.md` and `evidence/metrics/bridge_test_13.json`).
+4. Plan or execute via the casebook launcher (`--execute` required to invoke GPU):
+
+```bash
+bash pipelines/cosmos_bridge/run_inference.sh \
+  --input /path/to/bridge_test_13 \
+  --checkpoint-root "$CHECKPOINT_ROOT" \
+  --upstream-repo "$UPSTREAM_REPO" \
+  --execute
+```
+
 5. Validate:
 
 ```bash
@@ -300,7 +309,9 @@ bash pipelines/dreamgen_gr00t/run_all.sh \
 ```bash
 bash pipelines/dreamgen_gr00t/run_all.sh --help
 # Real runs need DATA_ROOT / CHECKPOINT_ROOT / OUTPUT_ROOT / UPSTREAM_REPO
+# Add --execute to invoke upstream; generate also needs GENERATE_CMD
 # Non-empty output dirs are refused by default; add --allow-overwrite only when intentional
+# Optional plot helpers: uv sync --extra plot   # see pyproject.toml
 ```
 
 Plot loss (when you have `trainer_state.json`):

@@ -29,6 +29,9 @@ __pycache__/
 venv/
 .env
 .env.*
+configs/env.local.sh
+configs/*.local.sh
+configs/*.local.env
 
 # Local secrets and private inventories
 manifests/internal/
