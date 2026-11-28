@@ -4,15 +4,15 @@ This repository treats the following as the **only** canonical presentation narr
 
 | Role | Artifact | In Git? | Notes |
 |---|---|---|---|
-| Final deck | `具身智能数据合成方法-公司汇报-最终版.pptx` | **No** | Local/desktop reference only; binaries stay out of Git until redistribution rights are confirmed |
-| Content source | `docs/presentation-source.md` (from `具身智能数据合成方法-正式汇报-v2-PPT编辑稿.md`) | Yes | 44-slide final content source: 40-slide baseline plus four explanatory insertions, four Parts |
-| Research survey | `docs/research-survey.md` (from `具身智能数据合成方法调研.md`) | Yes | Evidence vocabulary and claim boundaries |
+| Final deck | `具身智能数据合成方法-公司汇报-最终版.pptx` (Embodied data synthesis methods — company presentation, final) | **No** | Local/desktop reference only; binaries stay out of Git until redistribution rights are confirmed |
+| Content source | `docs/presentation-source.md` (from `具身智能数据合成方法-正式汇报-v2-PPT编辑稿.md`, formal presentation v2 PPT edit draft) | Yes | 44-slide final content source: 40-slide baseline plus four explanatory insertions, four Parts |
+| Research survey | `docs/research-survey.md` (from `具身智能数据合成方法调研.md`, research survey) | Yes | Evidence vocabulary and claim boundaries |
 
 ## Older decks / drafts (reference-only)
 
 Do **not** use these as narrative sources of truth:
 
-- Any `*-v1*`, `*-v4*`, `*-插图版*`, or intermediate PPT builders under `_ppt_build/`
+- Any `*-v1*`, `*-v4*`, `*-插图版*` (illustrated edition), or intermediate PPT builders under `_ppt_build/`
 - Temporary handoff notes under AppData or `99_Temp/`
 - NDJSON inspect dumps that embed private absolute paths
 

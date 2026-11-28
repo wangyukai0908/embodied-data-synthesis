@@ -1,59 +1,59 @@
-# 实验交接：具身智能数据合成
+# Experiment handoff: embodied intelligence data synthesis
 
-本文是仓库的公开版实验交接，记录已完成的接口验证、产物位置和未完成的下游实验。它不包含密码、私钥、本机路径或模型权重。
+This is the public experiment handoff for the repository. It records completed interface validation, artifact locations, and unfinished downstream experiments. It does not include passwords, private keys, machine-local paths, or model weights.
 
-## 当前结论
+## Current conclusions
 
-已形成两条可复核的工程链路：
+Two reviewable engineering paths are in place:
 
-1. DreamGen 无动作视频 → IDM 伪动作 → LeRobot → GR00T 微调。
-2. Cosmos action-conditioned：Bridge 真实 action → 未来视频。
+1. DreamGen action-free video → IDM pseudo-actions → LeRobot → GR00T fine-tuning.
+2. Cosmos action-conditioned: Bridge real actions → future video.
 
-这两条链路证明接口能够运行，不证明合成数据已经提升策略成功率、鲁棒性或真机泛化。
+These paths show that the interfaces run. They do **not** show that synthetic data has improved policy success rate, robustness, or real-robot generalization.
 
-## 证据口径
+## Evidence framing
 
-| 事实 | 可以表述为 | 不应表述为 |
+| Fact | May be stated as | Must not be stated as |
 |---|---|---|
-| 126 个 MP4 | 批量视频生成完成 | 126 个任务都成功 |
-| 126 个 `.data_idm` episode | IDM 伪动作已写回 | 真实传感器动作 |
-| GR00T 20,000 steps | DataLoader、反向传播和 checkpoint 接口跑通 | 策略性能提升 |
-| Bridge `test/13` 输出 | 单样本动作条件视频接口跑通 | 整体数据质量或本体迁移完成 |
-| WAM 参考文档 | 可用于接口设计和验收 | 本仓已完成 WAM 端到端训练 |
+| 126 MP4s | Batch video generation complete | All 126 tasks succeeded |
+| 126 `.data_idm` episodes | IDM pseudo-actions written back | Real sensor actions |
+| GR00T 20,000 steps | DataLoader, backprop, and checkpoint interface exercised | Policy performance gain |
+| Bridge `test/13` output | One-sample action-conditioned video interface exercised | Overall data quality or embodiment transfer complete |
+| WAM reference docs | Useful for interface design and acceptance | End-to-end WAM training completed in this repo |
 
-## 已完成实验
+## Completed experiments
 
 ### DreamGen → IDM → GR00T
 
-- 输入：EVAL-175 GR1 首帧和语言指令。
-- 输出：126 个视频、126 个 IDM episode。
-- 数据：44 维 state、44 维 action，按 GR1 的双臂、双手、双腿、颈部和腰部分组。
-- 训练：GR00T N1-2B，`gr1_arms_waist`，2 GPU，batch size 8/GPU，20,000 steps。
-- 训练记录：`global_step=20000`，`train_loss≈0.0054622`，约 3.35 小时。
-- 动作性质：IDM 伪标签，不是传感器 ground truth。
+- Input: EVAL-175 GR1 first frames and language instructions.
+- Output: 126 videos, 126 IDM episodes.
+- Data: 44-D state, 44-D action, grouped by GR1 dual arms, dual hands, dual legs, neck, and waist.
+- Training: GR00T N1-2B, `gr1_arms_waist`, 2 GPUs, batch size 8/GPU, 20,000 steps.
+- Training record: `global_step=20000`, `train_loss≈0.0054622`, about 3.35 hours.
+- Action nature: IDM pseudo-labels, not sensor ground truth.
 
 ### Cosmos action-conditioned Bridge
 
-- 样本：Bridge `test/13`。
-- 输入：24 帧、640×480、3 FPS 视频和真实 7D action annotation。
-- 输出：13 帧、640×480、4 FPS 视频。
-- 模型：`Cosmos-Predict2-2B-Sample-Action-Conditioned`；tokenizer 为 `Cosmos-Predict2-2B-Video2World`。
-- 动作不经过 IDM，来源可追溯到 Bridge annotation。
-- 当前只验证单样本接口，尚未完成动作反事实、多样本统计或下游控制评估。
+- Sample: Bridge `test/13`.
+- Input: 24-frame, 640×480, 3 FPS video and real 7D action annotation.
+- Output: 13-frame, 640×480, 4 FPS video.
+- Model: `Cosmos-Predict2-2B-Sample-Action-Conditioned`; tokenizer `Cosmos-Predict2-2B-Video2World`.
+- Actions do not go through IDM; provenance traces to Bridge annotation.
+- Only a one-sample interface has been validated so far—no action counterfactuals, multi-sample stats, or downstream control evaluation yet.
 
-## 远程产物位置
+## Remote artifact locations
 
-容器内的数据挂载点通常映射到服务器的数据盘。公开文档只使用以下变量：
+Data mount points inside the container usually map to the server data disk. Public docs use only these variables:
 
 ```text
-$SERVER_HOME/                    代码和轻量源文件
-$SERVER_DATA_ROOT/datasets/      数据集
-$SERVER_DATA_ROOT/checkpoints/   模型权重
-$SERVER_DATA_ROOT/outputs/       输出和日志
-$SERVER_DATA_ROOT/cache/         HF/Torch 缓存
+$SERVER_HOME/                    code and lightweight source files
+$SERVER_DATA_ROOT/datasets/      datasets
+$SERVER_DATA_ROOT/checkpoints/   model weights
+$SERVER_DATA_ROOT/outputs/       outputs and logs
+$SERVER_DATA_ROOT/cache/         HF/Torch caches
 ```
 
-本项目主要产物：
+Primary project artifacts:
 
 ```text
 $SERVER_DATA_ROOT/dreamgen/datasets/EVAL-175/
@@ -64,13 +64,13 @@ $SERVER_DATA_ROOT/dreamgen/outputs/gr00t_finetune_eval175_gr1_20k/
 $SERVER_DATA_ROOT/cosmos-action-bridge/inference/bridge_test_13_official.mp4
 ```
 
-可公开分享的选定产物位于 Hugging Face Dataset：
+Selected shareable artifacts are on the Hugging Face Dataset:
 
 <https://huggingface.co/datasets/wangyukai0908/embodied-data-synthesis-artifacts>
 
-其中包含 126 个视频、`.data_idm` 和 Bridge 冒烟结果；GR00T checkpoint、IDM checkpoint、Cosmos 权重和完整训练目录不进入 Git 或该 Dataset。
+That includes 126 videos, `.data_idm`, and Bridge smoke results. GR00T checkpoints, IDM checkpoints, Cosmos weights, and full training directories are not in Git or that Dataset.
 
-## 复现入口
+## Reproduction entry points
 
 ```bash
 bash pipelines/cosmos_bridge/run_inference.sh --dry-run \
@@ -80,30 +80,30 @@ bash pipelines/dreamgen_gr00t/run_all.sh --dry-run \
   --fixture tests/fixtures/dreamgen
 ```
 
-真跑前固定上游 revision，准备数据、权重和输出目录，并避免覆盖非空目录。完整参数见 [README](../README.md) 和各 pipeline README。
+Before a real run, pin upstream revisions, prepare data / weights / output dirs, and avoid overwriting non-empty directories. Full parameters are in the [README](../README.md) and each pipeline README.
 
-## 已知问题
+## Known issues
 
-- 旧版 `imageio`/`av` 组合可能导致 MP4 codec 或帧形状错误；当前记录的修复是 `imageio=2.37.0`、`av=12.3.0`。
-- Cosmos action-conditioned 对 action_dim、条件帧数、输出帧数和 temporal sampling 有严格约束。
-- 双卡运行前检查 `CUDA_VISIBLE_DEVICES`、`torchrun --nproc_per_node` 和容器 GPU 映射，避免两个 rank 使用同一张卡。
-- 大数据、checkpoint 和缓存应放在 `/mnt/data`，不要放在根分区或 `/home`。
+- Older `imageio` / `av` combinations can cause MP4 codec or frame-shape errors; the recorded fix is `imageio=2.37.0`, `av=12.3.0`.
+- Cosmos action-conditioned has strict constraints on action_dim, conditioning frame count, output frame count, and temporal sampling.
+- Before dual-GPU runs, check `CUDA_VISIBLE_DEVICES`, `torchrun --nproc_per_node`, and container GPU mapping so two ranks do not share one card.
+- Large data, checkpoints, and caches belong under `/mnt/data`, not the root partition or `/home`.
 
-## 尚未完成
+## Not yet done
 
-- DreamGen 126 条视频的逐条任务成功率和物理一致性标注。
-- IDM 动作的仿真/真机 replay 与真实动作对照。
-- GR00T 真实、合成、混合数据的控制基线实验。
-- DreamGen 轨迹接入 FastWAM、LingBot-VA 或 Mimic-Video 的端到端验证。
-- Cosmos action-conditioned 的多样本统计、反事实动作测试和下游策略收益。
+- Per-video task success and physical-consistency labels for the DreamGen 126 videos.
+- Sim / real-robot replay of IDM actions against real actions.
+- GR00T control baselines on real, synthetic, and mixed data.
+- End-to-end validation of DreamGen trajectories into FastWAM, LingBot-VA, or Mimic-Video.
+- Multi-sample stats, counterfactual action tests, and downstream policy gains for Cosmos action-conditioned.
 
-## 交接后的最小实验矩阵
+## Minimum experiment matrix after handoff
 
-| 组别 | 数据 | 目的 |
+| Group | Data | Purpose |
 |---|---|---|
-| A | 真实/公开 Bridge 或 GR1 数据 | 建立真实数据基线 |
-| B | DreamGen 视频 + IDM 伪动作 | 测试无动作世界模型路线 |
-| C | 真实 action + Cosmos 生成视频 | 测试动作条件视觉路线 |
-| D | A+B 或 A+C 混合 | 检查合成数据是帮助还是污染 |
+| A | Real / public Bridge or GR1 data | Establish a real-data baseline |
+| B | DreamGen video + IDM pseudo-actions | Test the action-free world-model route |
+| C | Real actions + Cosmos-generated video | Test the action-conditioned vision route |
+| D | A+B or A+C mix | Check whether synthetic data helps or contaminates |
 
-每组固定相同的相机、动作窗口、训练步数、replan 规则和 trial 数，最终报告 rollout 成功率、失败类型和泛化表现。
+Keep cameras, action windows, training steps, replan rules, and trial counts fixed across groups. Report rollout success rate, failure modes, and generalization.

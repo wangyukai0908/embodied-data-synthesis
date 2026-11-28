@@ -1,26 +1,26 @@
-# Hugging Face 大文件上传建议
+# Hugging Face large-file upload guidance
 
-GitHub 只放代码与文档；下列产物请放到 Hugging Face Dataset（或 Model）仓库。
+GitHub holds code and docs only; put the artifacts below in a Hugging Face Dataset (or Model) repo.
 
-建议 Dataset 名：`wangyukai0908/embodied-data-synthesis-artifacts`（可改）
+Suggested Dataset name: `wangyukai0908/embodied-data-synthesis-artifacts` (changeable)
 
-## 建议上传清单
+## Suggested upload list
 
-| 优先级 | 内容 | 约大小 | 对应 manifest | 说明 |
+| Priority | Content | Approx. size | Matching manifest | Notes |
 |---|---|---|---|---|
-| P0 | Bridge test/13 输入+输出视频+keyframes | ~1–5 MB | A10, A11 | 最小可复现证据 |
-| P0 | DreamGen 126×MP4 | ~207 MB | A2 | 生成完成证据，≠任务成功 |
-| P0 | LeRobot `.data_idm`（126 episode） | ~15 MB | A4 | IDM 伪动作轨迹 |
-| P1 | LeRobot `.data`（IDM 前） | ~12 MB | A3 | 对照用 |
-| P1 | EVAL-175 输入 PNG+txt | ~172 MB | A1 | 若许可允许再传 |
-| P2 | `trainer_state.json` + loss 曲线 | 小 | A7 | 20k 步训练证据 |
-| 不要默认传 | IDM 权重 (~10 GB)、GR00T ckpt (~19–150 GB)、Cosmos 权重 (~4.5 GB) | 很大 | A5–A9 | 指向官方 HF；自训权重仅在需要时另开 Model 仓 |
+| P0 | Bridge test/13 input+output video+keyframes | ~1–5 MB | A10, A11 | Minimal reproducible evidence |
+| P0 | DreamGen 126×MP4 | ~207 MB | A2 | Generation-complete evidence; ≠ task success |
+| P0 | LeRobot `.data_idm` (126 episodes) | ~15 MB | A4 | IDM pseudo-action trajectories |
+| P1 | LeRobot `.data` (pre-IDM) | ~12 MB | A3 | For comparison |
+| P1 | EVAL-175 input PNG+txt | ~172 MB | A1 | Upload only if license allows |
+| P2 | `trainer_state.json` + loss curves | small | A7 | 20k-step training evidence |
+| Do not upload by default | IDM weights (~10 GB), GR00T ckpt (~19–150 GB), Cosmos weights (~4.5 GB) | very large | A5–A9 | Point to official HF; self-trained weights only in a separate Model repo when needed |
 
-## 推荐目录结构
+## Recommended directory layout
 
 ```text
 embodied-data-synthesis-artifacts/
-  README.md                 # 证据边界 + 许可
+  README.md                 # evidence boundaries + license
   bridge_test_13/
     rgb.mp4
     13.json
@@ -28,17 +28,17 @@ embodied-data-synthesis-artifacts/
     keyframes/
   dreamgen_eval175_gr1/
     videos/*.mp4            # 126
-    lerobot_data_idm/       # 完整 LeRobot 目录
+    lerobot_data_idm/       # full LeRobot directory
     lerobot_data/           # optional
   gr00t_finetune_20k/
     trainer_state.json
     loss.png                # optional
 ```
 
-## 上传命令示例
+## Upload command examples
 
 ```bash
-# 需先: pip install -U huggingface_hub && huggingface-cli login
+# Prerequisite: pip install -U huggingface_hub && huggingface-cli login
 huggingface-cli upload wangyukai0908/embodied-data-synthesis-artifacts \
   /path/to/bridge_test_13 \
   bridge_test_13 \
@@ -50,13 +50,13 @@ huggingface-cli upload wangyukai0908/embodied-data-synthesis-artifacts \
   --repo-type dataset
 ```
 
-上传后把 Dataset URL 填回本仓库根 `README.md` 的「资源地址」一节，并更新 `manifests/artifacts.md` 的 Source 列。
+After upload, put the Dataset URL back into the root `README.md` “Resource locations” section and update the Source column in `manifests/artifacts.md`.
 
-## 本次远端批量上传
+## This remote batch upload
 
-用户指定的 EVAL-175 原始输入、IDM 前 `.data` 和 GR00T 20k 完整训练目录已纳入
-`scripts/upload_remote_artifacts.sh`。前两项进入 Dataset；150GB 训练目录进入单独的
-私有 Model 仓库。脚本使用 `HfApi.upload_folder`，可重复运行并在中断后继续。
+User-requested EVAL-175 raw inputs, pre-IDM `.data`, and the full GR00T 20k training directory are covered by
+`scripts/upload_remote_artifacts.sh`. The first two go to the Dataset; the 150GB training directory goes to a separate
+private Model repo. The script uses `HfApi.upload_folder`, is idempotent, and can resume after interruption.
 
 ```bash
 export SERVER_DATA_ROOT=/path/to/server-data
@@ -66,11 +66,11 @@ export HF_MODEL_REPO=wangyukai0908/embodied-data-synthesis-checkpoints
 bash scripts/upload_remote_artifacts.sh
 ```
 
-脚本还支持上传 IDM、Cosmos、FastWAM、LingBot-VA 和 Mimic-Video 权重，但这部分默认拒绝，
-必须在确认各上游许可证和再分发权限后显式设置
-`HF_ALLOW_THIRD_PARTY_WEIGHTS=1`。模型目录中的日志、outputs、runs 和常见缓存目录默认排除；
-如确实需要把缓存一并归档，再设置 `HF_UPLOAD_CACHES=1`。缓存通常包含重复 blob、临时文件和
-环境状态，不是可复现模型发布物，建议只在内部私有仓库使用该开关。
+The script can also upload IDM, Cosmos, FastWAM, LingBot-VA, and Mimic-Video weights, but that path is refused by default.
+You must explicitly set `HF_ALLOW_THIRD_PARTY_WEIGHTS=1` only after confirming each upstream license and redistribution rights.
+Logs, outputs, runs, and common cache dirs under model trees are excluded by default;
+set `HF_UPLOAD_CACHES=1` only if you truly need to archive caches too. Caches usually hold duplicate blobs, temp files, and
+environment state—not reproducible model releases—so prefer that switch only for internal private repos.
 
-上传器会自动区分目录和单文件（例如某些 `.data` 产物），可安全重复运行；中断后再次执行会
-复用 Hugging Face 已存在的文件。
+The uploader distinguishes directories from single files (for example some `.data` artifacts) and is safe to re-run;
+a second run after interruption reuses files already present on Hugging Face.
