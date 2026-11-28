@@ -5,7 +5,7 @@ set -euo pipefail
 # host that can read SERVER_DATA_ROOT. Third-party weights and caches are
 # explicit opt-ins because their redistribution rights and size vary.
 
-PYTHON_BIN="${PYTHON_BIN:-python}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
 DATA_ROOT="${SERVER_DATA_ROOT:?Set SERVER_DATA_ROOT to the remote data root}"
 DATASET_REPO="${HF_DATASET_REPO:-wangyukai0908/embodied-data-synthesis-artifacts}"
 MODEL_REPO="${HF_MODEL_REPO:-wangyukai0908/embodied-data-synthesis-checkpoints}"

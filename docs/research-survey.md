@@ -18,7 +18,7 @@ Key local sources:
 - `$WORKSPACE/01_Research\DreamGen-Brief.md`
 - `$WORKSPACE/01_Research\GR00T-N1.md`
 - `$WORKSPACE/01_Research\dreamgen-code.md`
-- `$WORKSPACE/DreamGen-GR00T-and-Three-WAM-正式汇报-二版完整稿.md`
+- `$WORKSPACE/DreamGen-GR00T-and-Three-WAM-formal-presentation-v2-full.md` (historical Chinese draft filename)
 - `$TEMP/<handoff>`
 
 This document distinguishes four kinds of evidence:

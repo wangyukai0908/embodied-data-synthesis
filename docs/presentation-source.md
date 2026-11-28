@@ -1008,8 +1008,8 @@ PPT image assets live uniformly at:
 
 Original PPT read-back manuscript:
 
-[`具身智能数据合成方法-正式汇报-v1.md` (formal report v1)]($WORKSPACE/具身智能数据合成方法-正式汇报-v1.md)
+[formal report v1 (historical local draft)]($WORKSPACE/embodied-data-synthesis-formal-report-v1.md)
 
 Detailed research manuscript:
 
-[`具身智能数据合成方法调研.md` (research survey)]($WORKSPACE/具身智能数据合成方法调研.md)
+[research survey (historical local draft)]($WORKSPACE/embodied-data-synthesis-research-survey.md)
