@@ -25,7 +25,7 @@ git apply /path/to/casebook/patches/cosmos-predict2/0002-video2world_action-exam
 git -C "$UPSTREAM_REPO" apply --check \
   /path/to/casebook/patches/cosmos-predict2/0001-video2world_action-pipeline.patch \
   /path/to/casebook/patches/cosmos-predict2/0002-video2world_action-example.patch
-python -m py_compile \
+python3 -m py_compile \
   cosmos_predict2/pipelines/video2world_action.py \
   examples/video2world_action.py
 ```

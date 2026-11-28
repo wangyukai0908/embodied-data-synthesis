@@ -6,26 +6,29 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$ROOT"
 
 echo "== private path scan =="
-python scripts/scan_private_paths.py --root "$ROOT"
+python3 scripts/scan_private_paths.py --root "$ROOT"
 
 echo "== manifest check =="
-python scripts/check_manifests.py --root "$ROOT"
+python3 scripts/check_manifests.py --root "$ROOT"
 
 echo "== fixture layout =="
-python scripts/inspect_parquet.py --fixture-check --fixture-root "$ROOT/tests/fixtures"
+python3 scripts/inspect_parquet.py --fixture-check --fixture-root "$ROOT/tests/fixtures"
 
 echo "== bridge metrics example =="
-python scripts/write_bridge_metrics.py --check "$ROOT/evidence/metrics/bridge_test_13.example.json"
+python3 scripts/write_bridge_metrics.py --check "$ROOT/evidence/metrics/bridge_test_13.example.json"
 
-echo "== python compile =="
-python -m py_compile scripts/*.py
+echo "== python3 compile =="
+python3 -m py_compile scripts/*.py
+
+echo "== unit tests =="
+python3 -m unittest discover -s tests -p 'test_*.py'
 
 echo "== dry-run pipelines =="
 bash pipelines/cosmos_bridge/run_inference.sh --dry-run --input "$ROOT/tests/fixtures/bridge_test_13"
 bash pipelines/dreamgen_gr00t/run_all.sh --dry-run --fixture "$ROOT/tests/fixtures/dreamgen"
 
 echo "== large file gate (tracked tree, soft) =="
-python - <<'PY'
+python3 - <<'PY'
 from pathlib import Path
 root = Path('.')
 limit = 100 * 1024 * 1024

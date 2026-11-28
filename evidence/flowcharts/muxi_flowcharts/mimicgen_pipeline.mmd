@@ -1,33 +1,33 @@
-%% MimicGen Pipeline · 对齐论文 Fig.2 / CoRL 2023
+%% MimicGen Pipeline · aligned with paper Fig.2 / CoRL 2023
 flowchart LR
-    subgraph S1["① 输入：少量人工示范"]
+    subgraph S1["① Input: few human demonstrations"]
         direction TB
-        A["真实 / 仿真\n人工示范 × N"]
-        B["源数据集\n画面 + 状态 + 动作"]
+        A["Real / sim\nhuman demos × N"]
+        B["Source dataset\nframes + state + action"]
         A --> B
     end
 
-    subgraph S2["② 解析：对象级子任务切分"]
+    subgraph S2["② Parse: object-centric subtask split"]
         direction TB
-        C["按对象中心子任务\n切分 trajectory"]
-        D["子任务片段库\nsegment × M"]
+        C["Split trajectory by\nobject-centric subtasks"]
+        D["Subtask segment library\nsegment × M"]
         B --> C --> D
     end
 
-    subgraph S3["③ 生成：新场景重组"]
+    subgraph S3["③ Generate: remix in new scenes"]
         direction TB
-        E["场景随机化\n物体位姿 / 实例 / 机械臂"]
-        F["选取参考片段\nSE(3) 变换对齐"]
-        G["片段拼接\n插值过渡 → 执行"]
+        E["Scene randomization\nobject pose / instance / arm"]
+        F["Select reference segments\nSE(3) transform alignment"]
+        G["Segment stitching\ninterpolate transitions → execute"]
         E --> F --> G
         D --> F
     end
 
-    subgraph S4["④ 验收：只保留成功轨迹"]
+    subgraph S4["④ Accept: keep successful trajectories only"]
         direction TB
-        H["控制器 rollout\n采集新 demonstration"]
-        I["成功判定\n碰撞 / 任务 predicate"]
-        J["合成数据集\n可训 BC / VLA"]
+        H["Controller rollout\ncollect new demonstration"]
+        I["Success check\ncollision / task predicate"]
+        J["Synthetic dataset\nready for BC / VLA"]
         G --> H --> I --> J
     end
 

@@ -1,27 +1,27 @@
-%% LeRobot / DreamGen-EVAL175 文件架构（白底 · subgraph 固定层级）
+%% LeRobot / DreamGen-EVAL175 file architecture (white bg · fixed subgraph layers)
 flowchart TB
     ROOT["DreamGen-EVAL175-20260817"]
 
-    subgraph VBLK["① 观测视频"]
+    subgraph VBLK["① Observation video"]
         direction TB
         V["eval175_gr1_videos"]
-        V1["*.mp4 × 126 · 观测视频"]
-        V2["*.txt × 126 · 任务文本"]
+        V1["*.mp4 × 126 · observation video"]
+        V2["*.txt × 126 · task text"]
         V --> V1
         V --> V2
     end
 
-    subgraph DBLK["② LeRobot 骨架"]
+    subgraph DBLK["② LeRobot skeleton"]
         direction TB
         D["eval175_gr1_unified.data"]
         DM["meta/"]
         DD["data/chunk-000/"]
-        DM1["info.json · episodes/fps/特征"]
-        DM2["modality.json · 相机/状态/动作字段"]
-        DM3["stats.json · 归一化统计"]
-        DM4["episodes.jsonl · 轨迹索引"]
-        DM5["tasks.jsonl · 任务指令"]
-        DD1["episode_*.parquet · 状态 + 占位 action"]
+        DM1["info.json · episodes/fps/features"]
+        DM2["modality.json · camera/state/action fields"]
+        DM3["stats.json · normalization stats"]
+        DM4["episodes.jsonl · trajectory index"]
+        DM5["tasks.jsonl · task instructions"]
+        DD1["episode_*.parquet · state + placeholder action"]
         D --> DM
         D --> DD
         DM --> DM1
@@ -32,12 +32,12 @@ flowchart TB
         DD --> DD1
     end
 
-    subgraph IBLK["③ IDM 补标结果"]
+    subgraph IBLK["③ IDM labeled results"]
         direction TB
         I["eval175_gr1_unified.data_idm"]
-        IM["meta/ · 字段与统计同步"]
-        ID["data/chunk-000/ · 写回伪动作 parquet"]
-        ID1["126 episode · 可进 GR00T 训练"]
+        IM["meta/ · fields & stats synced"]
+        ID["data/chunk-000/ · write-back pseudo-action parquet"]
+        ID1["126 episode · ready for GR00T training"]
         I --> IM
         I --> ID
         ID --> ID1
@@ -47,8 +47,8 @@ flowchart TB
     ROOT --> D
     ROOT --> I
 
-    V1 -.->|同一 episode 索引| DD1
-    DD1 -.->|IDM 覆盖 action| ID1
+    V1 -.->|same episode index| DD1
+    DD1 -.->|IDM overwrites action| ID1
 
     style ROOT fill:#EAF3F7,stroke:#0E5A8A,color:#172033
     style V fill:#FFF4EC,stroke:#C96B1A,color:#172033

@@ -1,25 +1,25 @@
-%% GR00T System 1 · 动作去噪 Pipeline
-%% 代码：gr00t/model/action_head/flow_matching_action_head.py + gr00t_n1.py
+%% GR00T System 1 · action denoising pipeline
+%% Code: gr00t/model/action_head/flow_matching_action_head.py + gr00t_n1.py
 flowchart TB
-    subgraph IN["输入（来自 System 2 + 机器人状态）"]
+    subgraph IN["Input (from System 2 + robot state)"]
         direction LR
-        VL["backbone_features\nVLM 视觉-语言特征"]
-        ST["state\n关节 / 本体状态"]
-        EM["embodiment_id\n本体标签"]
+        VL["backbone_features\nVLM vision-language features"]
+        ST["state\njoint / proprioceptive state"]
+        EM["embodiment_id\nembodiment label"]
     end
 
-    subgraph TRAIN["训练 · Flow Matching"]
+    subgraph TRAIN["Training · Flow Matching"]
         direction TB
-        T1["真实 action chunk\n(B, T, action_dim)"]
-        T2["采样噪声 ε ~ N(0,I)\n采样时间 t ~ Beta"]
-        T3["构造加噪轨迹\nx_t = (1-t)ε + t·a"]
-        T4["目标速度\nv = a - ε"]
-        T5["Action Encoder\n+ 时间步嵌入"]
+        T1["Real action chunk\n(B, T, action_dim)"]
+        T2["Sample noise ε ~ N(0,I)\nSample time t ~ Beta"]
+        T3["Build noised trajectory\nx_t = (1-t)ε + t·a"]
+        T4["Target velocity\nv = a - ε"]
+        T5["Action Encoder\n+ timestep embedding"]
         T6["State Encoder\nCategorySpecificMLP"]
-        T7["拼接 state ∥ action 特征"]
-        T8["DiT Cross-Attention\n以 VLM 特征为条件"]
-        T9["Action Decoder\n预测速度 v̂"]
-        T10["MSE Loss\nv̂ vs v（按 action_mask）"]
+        T7["Concat state ∥ action features"]
+        T8["DiT Cross-Attention\nconditioned on VLM features"]
+        T9["Action Decoder\npredict velocity v̂"]
+        T10["MSE Loss\nv̂ vs v (by action_mask)"]
 
         T1 --> T3
         T2 --> T3
@@ -31,16 +31,16 @@ flowchart TB
         T4 --> T10
     end
 
-    subgraph INFER["推理 · 动作去噪迭代"]
+    subgraph INFER["Inference · action denoising loop"]
         direction TB
-        I1["初始化\na ← randn 噪声"]
-        I2["for t = 0 … N-1\n默认 N=4 步"]
-        I3["Action Encoder(a, t)\n+ 位置编码"]
+        I1["Initialize\na ← randn noise"]
+        I2["for t = 0 … N-1\ndefault N=4 steps"]
+        I3["Action Encoder(a, t)\n+ positional encoding"]
         I4["State Encoder(state)"]
-        I5["拼接 → DiT\nCross-Attn(VLM)"]
-        I6["Action Decoder\n预测 v̂_t"]
-        I7["Euler 更新\na ← a + (1/N)·v̂_t"]
-        I8["action_pred\n连续 action chunk"]
+        I5["Concat → DiT\nCross-Attn(VLM)"]
+        I6["Action Decoder\npredict v̂_t"]
+        I7["Euler update\na ← a + (1/N)·v̂_t"]
+        I8["action_pred\ncontinuous action chunk"]
 
         I1 --> I2 --> I3 --> I5
         I4 --> I5 --> I6 --> I7

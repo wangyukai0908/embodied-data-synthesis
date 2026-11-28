@@ -1,8 +1,8 @@
-%% Source: DreamGen-GR00T-and-Three-WAM-正式汇报-二版完整稿.md, page 27
+%% Source: DreamGen-GR00T-and-Three-WAM formal-report-deck-v2-full.md, page 27
 flowchart LR
-    A["Bridge test/13 视频"] --> B["读取首帧"]
-    C["Bridge test/13 JSON"] --> D["前 12×7D 真实动作"]
-    E["官方 Bridge 后训练 checkpoint\nCosmos-Predict2-2B-Sample-Action-Conditioned"] --> F["Action-Conditioned 推理"]
+    A["Bridge test/13 video"] --> B["Read first frame"]
+    C["Bridge test/13 JSON"] --> D["First 12×7D real actions"]
+    E["Official Bridge post-training checkpoint\nCosmos-Predict2-2B-Sample-Action-Conditioned"] --> F["Action-Conditioned inference"]
     B --> F
     D --> F
-    F --> G["480P / 4FPS\n未来视频 MP4"]
+    F --> G["480P / 4FPS\nfuture video MP4"]

@@ -11,6 +11,7 @@ Parameterized wrapper around owned orchestration. Upstream GR00T-Dreams stays ex
 | `OUTPUT_ROOT` | Videos, LeRobot, IDM, finetune outputs |
 | `UPSTREAM_REPO` | Checkout of GR00T-Dreams at pinned revision |
 | `MAX_STEPS` | Finetune steps (20k is step-count evidence only) |
+| `GENERATE_CMD` | Required for `--execute` on the generate stage |
 
 ## Commands
 
@@ -20,10 +21,26 @@ bash pipelines/dreamgen_gr00t/run_all.sh --dry-run --fixture tests/fixtures/drea
 
 # Help
 bash pipelines/dreamgen_gr00t/run_all.sh --help
+
+# Plan only (prints upstream commands, exit 3)
+bash pipelines/dreamgen_gr00t/run_all.sh \
+  --data-root "$DATA_ROOT" \
+  --checkpoint-root "$CHECKPOINT_ROOT" \
+  --output-root "$OUTPUT_ROOT" \
+  --upstream-repo "$UPSTREAM_REPO"
+
+# Execute a single stage (example: finetune)
+bash pipelines/dreamgen_gr00t/run_all.sh \
+  --stage finetune \
+  --data-root "$DATA_ROOT" \
+  --checkpoint-root "$CHECKPOINT_ROOT" \
+  --output-root "$OUTPUT_ROOT" \
+  --upstream-repo "$UPSTREAM_REPO" \
+  --execute
 ```
 
 Real stages refuse to overwrite non-empty outputs unless `--allow-overwrite`.
-Real GPU execution exits with code 3 and points to upstream entrypoints until the staging host provides paths — this prevents accidental multi-GB downloads from the casebook default command.
+`--execute` never downloads weights/datasets implicitly. Video generation still needs a host-owned `GENERATE_CMD` pointing at the pinned cosmos-predict2 DreamGen inference entrypoint.
 
 ## Claim boundary
 

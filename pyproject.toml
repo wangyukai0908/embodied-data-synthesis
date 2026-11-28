@@ -1,0 +1,31 @@
+[project]
+name = "embodied-data-synthesis"
+version = "0.1.0"
+description = "Reviewable engineering casebook for embodied data synthesis methods"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "wangyukai0908" }]
+dependencies = []
+
+[project.optional-dependencies]
+plot = [
+  "numpy>=1.26",
+  "pillow>=10",
+]
+video = [
+  "numpy>=1.26",
+  "pillow>=10",
+  "imageio>=2.37",
+  "av>=12.3",
+]
+dev = [
+  "embodied-data-synthesis[plot,video]",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

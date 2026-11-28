@@ -1,27 +1,27 @@
-%% DreamGen 主链路 · 对齐 auto_data_finetune_2gpu.sh
+%% DreamGen main pipeline · aligned with auto_data_finetune_2gpu.sh
 flowchart LR
-    subgraph S1["① 输入准备"]
+    subgraph S1["① Input prep"]
         direction TB
-        A["EVAL-175\nPNG + 任务 txt"]
-        B["batch_input.json\n126 条输入"]
+        A["EVAL-175\nPNG + task txt"]
+        B["batch_input.json\n126 inputs"]
         A --> B
     end
 
-    subgraph S2["② 视频生成"]
+    subgraph S2["② Video generation"]
         direction TB
         C["video2world_gr00t\nCosmos-Predict2 14B · gr1"]
         D["eval175_gr1_videos\n126 × MP4"]
         B --> C --> D
     end
 
-    subgraph S3["③ 数据工程"]
+    subgraph S3["③ Data engineering"]
         direction TB
-        E["split_video_instruction\n+ preprocess_video\nego_view 裁剪"]
+        E["split_video_instruction\n+ preprocess_video\nego_view crop"]
         F["raw_to_lerobot\nunified.data"]
         D --> E --> F
     end
 
-    subgraph S4["④ IDM 补动作"]
+    subgraph S4["④ IDM action fill-in"]
         direction TB
         G["dump_idm_actions\nIDM_gr1 · 16-step chunk"]
         H["unified.data_idm\n126 episode"]

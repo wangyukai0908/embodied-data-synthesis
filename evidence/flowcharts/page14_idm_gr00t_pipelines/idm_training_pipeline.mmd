@@ -1,36 +1,36 @@
-%% IDM 训练链路 · 对齐 scripts/idm_training.py + IDM_dump/base.yaml
+%% IDM training pipeline · aligned with scripts/idm_training.py + IDM_dump/base.yaml
 flowchart LR
-    subgraph S1["① 训练数据（必须带真动作）"]
+    subgraph S1["① Training data (must include real actions)"]
         direction TB
-        A["真实 / 仿真\nLeRobot 轨迹"]
-        B["video[t] + video[t+16]\n+ 真实 action[t:t+16]"]
+        A["Real / sim\nLeRobot trajectories"]
+        B["video[t] + video[t+16]\n+ real action[t:t+16]"]
         A --> B
     end
 
-    subgraph S2["② 数据配置与加载"]
+    subgraph S2["② Data config & loading"]
         direction TB
-        C["data_config_idm\n相机 / 状态 / 动作字段"]
+        C["data_config_idm\ncamera / state / action fields"]
         D["LeRobotSingleDataset\n+ IDM Transform"]
         B --> C --> D
     end
 
-    subgraph S3["③ 模型初始化"]
+    subgraph S3["③ Model init"]
         direction TB
-        E["IDM_dump/base.yaml\nSigLIP2 预训练"]
+        E["IDM_dump/base.yaml\nSigLIP2 pretrained"]
         F["Flow Matching\nAction Head · horizon 16"]
         E --> F
     end
 
-    subgraph S4["④ 训练与产出"]
+    subgraph S4["④ Training & outputs"]
         direction TB
         G["TrainRunner\nAdamW · bf16 · cosine"]
-        H["IDM checkpoint\n如 IDM_gr1"]
+        H["IDM checkpoint\ne.g. IDM_gr1"]
         G --> H
     end
 
     D --> G
     F --> G
-    H -.-> I["dump_idm_actions.py\n推理写回 .data_idm"]
+    H -.-> I["dump_idm_actions.py\ninference write-back .data_idm"]
 
     style A fill:#EAF3F7,stroke:#0E5A8A,color:#172033
     style B fill:#EAF3F7,stroke:#0E5A8A,color:#172033

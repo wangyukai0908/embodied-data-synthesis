@@ -3,1016 +3,1013 @@
 > Migrated from the v2 PPT editing manuscript. This is the canonical content source: the 40-slide baseline plus four approved explanatory insertions (44 slides after final renumbering).
 > Final PowerPoint binary is **not** committed; see `manifests/source-of-truth.md`.
 
-# 具身智能数据合成方法
+# Embodied AI Data Synthesis Methods
 
-> PPT 内容源：从数据契约、方法谱系到工程验证
+> PPT content source: from data contracts and method taxonomy to engineering validation
 
-> **插页说明**：为保持原有页面引用稳定，本轮新增页暂用 `A` 后缀标记（如 `Slide 11A`）。生成最终 PPT 时按插入位置顺序重编号；四个 Part 的叙事顺序不变。
+> **Insert note**: To keep existing page references stable, newly added pages in this round use an `A` suffix for now (e.g. `Slide 11A`). When generating the final PPT, renumber in insertion order; the narrative order of the four Parts is unchanged.
 
-## 使用说明
+## How to use this document
 
-这是一份面向 PPT 生成的编辑稿，不是连续论文。每个 `Slide` 对应一页 PPT；每页只保留一个主张，并列出要点、页面类型和素材位。四个 Part 是汇报的一级结构，后续生成 PPT 时按 Part 顺序排版。
+This is an editing manuscript for PPT generation, not a continuous paper. Each `Slide` maps to one PPT page; each page keeps a single claim and lists key points, page type, and asset slots. The four Parts are the top-level structure of the briefing; when generating the PPT, lay out pages in Part order.
 
-### 参考 PPT 借鉴的编排原则（不作为页面内容）
+### Layout principles borrowed from the reference PPT (not slide content)
 
-- 先问题，后架构，再流程，最后结果。
-- 一页只回答一个问题，标题直接说结论。
-- 图用于解释对象：优先真实机器人照片、数据样例、架构图、流程图和结果表。
-- 第一次出现专业术语时，同时说明它在链路中负责什么。
-- 结果页同时写“证明了什么 / 没证明什么”。
+- Problem first, then architecture, then process, then results.
+- One page answers one question; the title states the conclusion directly.
+- Figures explain objects: prefer real robot photos, data samples, architecture diagrams, flowcharts, and result tables.
+- When a technical term first appears, also say what it does in the pipeline.
+- On result pages, write both “what this proves / what this does not prove.”
 
-## 总体主线
+## Overall through-line
 
-> 具身智能数据合成不是简单增加视频数量，而是围绕视觉、状态、语言、动作、时间五类数据契约，补齐真实数据的覆盖、监督和成本缺口，并最终通过 VLA/WAM 的下游控制效果验收。
+> Embodied AI data synthesis is not simply increasing video count. It centers on five data contracts—vision, state, language, action, and time—to close gaps in real-data coverage, supervision, and cost, and is ultimately accepted by downstream VLA/WAM control performance.
 
-## 四个 Part
+## Four Parts
 
-| Part | 主题 | 页码 |
+| Part | Theme | Pages |
 |---|---|---|
-| Part 1 | 为什么需要具身智能数据合成，以及它在产业链中的位置 | 3–7 |
-| Part 2 | 一条可训练的具身轨迹由什么组成 | 8–13 |
-| Part 3 | 四类主方法、动作监督来源与统一评价 | 14–27 |
-| Part 4 | DreamGen、GR00T、Cosmos 的工程验证与边界 | 28–44 |
+| Part 1 | Why embodied AI data synthesis is needed, and where it sits in the industry chain | 3–7 |
+| Part 2 | What a trainable embodied trajectory consists of | 8–13 |
+| Part 3 | Four main method families, action-supervision sources, and unified evaluation | 14–27 |
+| Part 4 | Engineering validation and boundaries for DreamGen, GR00T, and Cosmos | 28–44 |
 
 ---
 
-## Slide 01｜封面
+## Slide 01｜Cover
 
-**页面类型**：封面
+**Page type**: Cover
 
-**标题**：具身智能数据合成方法
+**Title**: Embodied AI Data Synthesis Methods
 
-**副标题**：从数据契约、方法谱系到工程验证
+**Subtitle**: From data contracts and method taxonomy to engineering validation
 
-**设计要求**：白底模板，标题简洁，不放方法细节。
-
----
-
-## Slide 02｜汇报导航
-
-**页面类型**：目录
-
-**标题**：回答四个问题
-
-**四个 Part**：
-
-1. 为什么需要数据合成，以及它在产业链中的位置
-2. 一条可训练的具身轨迹包含什么
-3. 各类方法如何产生动作监督，如何评价
-4. 工程验证跑通了什么
-
-**页面主张**：先定义问题和数据，再比较方法，最后回到工程证据。
-
-**建议插图**：右侧留白放一条极简“问题 → 数据 → 方法 → 实测”路径，四个词配对应图标。
+**Design requirements**: White-background template; keep the title concise; do not put method details here.
 
 ---
 
-# Part 1：为什么需要具身智能数据合成
+## Slide 02｜Briefing navigation
 
-## Slide 03｜Part 1 章节页
+**Page type**: Table of contents
 
-**页面类型**：章节扉页
+**Title**: Four questions to answer
 
-**标题**：为什么需要具身智能数据合成
+**Four Parts**:
 
-**副标题**：定义、真实数据瓶颈与产业链位置
+1. Why data synthesis is needed, and where it sits in the industry chain
+2. What a trainable embodied trajectory contains
+3. How each method family produces action supervision, and how to evaluate it
+4. What engineering validation has run end-to-end
 
-**页面作用**：先把“合成什么、为何需要、在产业链的何处”作为 Part 1 的三个问题抛出，再进入定义与对比。
+**Page claim**: Define the problem and the data first, then compare methods, and finally return to engineering evidence.
 
----
-
-## Slide 04｜定义与核心边界
-
-**页面类型**：中心结论 + 两个个边界
-
-**标题**：我们要合成的不是视频，而是能被机器人学习的轨迹
-
-**主张**：围绕视觉、状态、语言、动作、时间五类契约，补足真实数据难覆盖的任务、场景与本体分布。
-
-**两个边界**：
-
-- 视觉可看 ≠ 动作可学
-- 数据来源 ≠ 动作监督来源
-
-**讲解补充**：具身数据合成生成的是时序交互过程，不是普通图像增强。
-
-**建议插图**：左侧放“单段视频”示意，右侧放“视觉 + 状态 + 语言 + 动作 + 时间”的完整轨迹示意，中间用“不等于”连接。
+**Suggested figure**: Leave space on the right for a minimal “problem → data → methods → measured results” path, with four words and matching icons.
 
 ---
 
-## Slide 05｜真实数据与合成数据
+# Part 1: Why embodied AI data synthesis is needed
 
-**页面类型**：左右对比
+## Slide 03｜Part 1 section page
 
-**标题**：真实数据最可信，合成数据负责补规模和长尾
+**Page type**: Section opener
 
-**真实数据**：
+**Title**: Why embodied AI data synthesis is needed
 
-- 物理与控制分布可信
-- 采集、标注和复现成本高
-- 危险、罕见和长尾场景覆盖不足
+**Subtitle**: Definition, real-data bottlenecks, and position in the industry chain
 
-**合成数据**：
-
-- 可控地产生规模与变化
-- 可定向覆盖任务与环境组合
-- 必须经过动作一致性和下游质量门
-
-**页面结论**：合成数据是对真实数据的补充，不是替代。
-
-**来源**：Open X-Embodiment、MimicGen、Cosmos Predict2。
-
-**建议插图**：左右各放一张真实机器人采集照片与仿真/生成场景图；下方标出“可信度、规模、长尾”。
+**Page role**: First pose Part 1’s three questions—“what to synthesize, why it is needed, and where it sits in the industry chain”—then move into definition and comparison.
 
 ---
 
-## Slide 06｜产业链位置
+## Slide 04｜Definition and core boundaries
 
-**页面类型**：横向流程图
+**Page type**: Central conclusion + two boundaries
 
-**标题**：数据合成在链路中间，但最终要回到真机
+**Title**: What we synthesize is not video, but trajectories a robot can learn from
 
-**流程**：
+**Claim**: Around the five contracts—vision, state, language, action, and time—fill in task, scene, and embodiment distributions that real data struggles to cover.
+
+**Two boundaries**:
+
+- Visually watchable ≠ action-learnable
+- Data source ≠ action-supervision source
+
+**Presenter note**: Embodied data synthesis generates a temporal interaction process, not ordinary image augmentation.
+
+**Suggested figure**: On the left, a “single video clip” schematic; on the right, a full trajectory schematic of “vision + state + language + action + time”; connect them in the middle with “not equal to.”
+
+---
+
+## Slide 05｜Real data vs synthetic data
+
+**Page type**: Left–right comparison
+
+**Title**: Real data is most trustworthy; synthetic data supplies scale and long-tail coverage
+
+**Real data**:
+
+- Physics and control distributions are trustworthy
+- Collection, annotation, and reproduction costs are high
+- Hazardous, rare, and long-tail scenes are under-covered
+
+**Synthetic data**:
+
+- Controllably produces scale and variation
+- Can target task and environment combinations
+- Must pass action-consistency and downstream quality gates
+
+**Page conclusion**: Synthetic data complements real data; it does not replace it.
+
+**Sources**: Open X-Embodiment, MimicGen, Cosmos Predict2.
+
+**Suggested figure**: Left and right, one real-robot collection photo and one simulation/generation scene; label “trustworthiness, scale, long-tail” underneath.
+
+---
+
+## Slide 06｜Position in the industry chain
+
+**Page type**: Horizontal flowchart
+
+**Title**: Data synthesis sits mid-pipeline, but must return to the real robot
+
+**Flow**:
 
 ```text
-机器人/仿真器
-  → 采集与遥操作
-  → 清洗/格式化
-  → 数据合成与扩充
-  → VLA/世界模型训练
-  → 仿真与真机验证
+Robot / simulator
+  → Collection and teleoperation
+  → Cleaning / formatting
+  → Data synthesis and expansion
+  → VLA / world-model training
+  → Simulation and real-robot validation
 ```
 
-**页面结论**：数据合成不是一次性的中间步骤，部署失败会反向提出新的采集和合成需求。
+**Page conclusion**: Data synthesis is not a one-shot middle step; deployment failures feed new collection and synthesis requirements back upstream.
 
-**来源**：本地调研综述。
+**Sources**: Local research survey.
 
-**建议插图**：优先采用“Collect → Train → Evaluate → Deploy → Loop”的机器人训练闭环图；没有可靠图片时画带回流箭头的原生流程图。
+**Suggested figure**: Prefer a robot training loop of “Collect → Train → Evaluate → Deploy → Loop”; if no reliable image is available, draw a native flowchart with feedback arrows.
 
 ---
 
-## Slide 07｜GR00T 的数据孤岛与数据金字塔
+## Slide 07｜GR00T’s data silos and data pyramid
 
-**页面类型**：数据金字塔图 + 三条解释
+**Page type**: Data-pyramid figure + three explanations
 
-**标题**：GR00T 面对的不是单一数据集，而是多来源数据孤岛
+**Title**: GR00T faces not a single dataset, but multi-source data silos
 
-**三条解释**：
+**Three explanations**:
 
-- Real World Data、Synthetic Data、Web Data / Human Videos 分布在不同数据层级
-- 不同来源的动作监督、embodiment 和 schema 并不天然兼容
-- 数据合成的作用，是把覆盖扩展带回统一训练契约，而不是简单堆叠样本
+- Real World Data, Synthetic Data, and Web Data / Human Videos sit at different data layers
+- Action supervision, embodiment, and schema from different sources are not naturally compatible
+- The role of data synthesis is to bring coverage expansion back under a unified training contract, not to simply stack samples
 
-**页面结论**：GR00T 的数据金字塔说明“来源多”不等于“可以直接混训”，中间需要统一 schema、模态和本体标签。
+**Page conclusion**: GR00T’s data pyramid shows that “many sources” is not the same as “can mix-train directly”; a unified schema, modalities, and embodiment tags are required in between.
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**来源**：GR00T N1 Technical Report。
+**Sources**: GR00T N1 Technical Report.
 
-**建议插图**：数据金字塔左侧保留大图，右侧放“来源不同、监督不同、不能直接混训”三条解释。
-
----
-
-# Part 2：一条可训练的具身轨迹由什么组成
-
-## Slide 08｜Part 2 章节页
-
-**页面类型**：章节扉页
-
-**标题**：一条可训练的具身轨迹由什么组成
-
-**副标题**：从视觉、状态、语言、动作、时间到 VLA 接口
-
-**页面作用**：明确 Part 2 从数据结构和训练接口解释“视频为何不能单独构成具身训练数据”。
+**Suggested figure**: Keep the large data-pyramid figure on the left; on the right, three explanations: “different sources, different supervision, cannot mix-train directly.”
 
 ---
 
-## Slide 09｜五类数据契约
+# Part 2: What a trainable embodied trajectory consists of
 
-**页面类型**：五项信息图
+## Slide 08｜Part 2 section page
 
-**标题**：机器人训练数据，不只有一段视频
+**Page type**: Section opener
 
-| 契约 | 典型内容 | 作用 |
+**Title**: What a trainable embodied trajectory consists of
+
+**Subtitle**: From vision, state, language, action, and time to the VLA interface
+
+**Page role**: Make clear that Part 2 explains, via data structure and training interface, “why video alone cannot constitute embodied training data.”
+
+---
+
+## Slide 09｜Five data contracts
+
+**Page type**: Five-item infographic
+
+**Title**: Robot training data is more than a video clip
+
+| Contract | Typical contents | Role |
 |---|---|---|
-| 视觉 | RGB、深度、多视角、点云 | 描述场景和交互变化 |
-| 状态 | 关节、末端位姿、夹爪、底盘 | 描述机器人自身状态 |
-| 语言 | 任务指令、步骤、目标状态 | 指定任务语义 |
-| 动作 | 关节、末端、夹爪、全身 action chunk | 训练控制输出 |
-| 时间 | frame、timestamp、episode、频率 | 绑定多模态时序 |
+| Vision | RGB, depth, multi-view, point cloud | Describe scene and interaction change |
+| State | Joints, end-effector pose, gripper, base | Describe the robot’s own state |
+| Language | Task instruction, steps, goal state | Specify task semantics |
+| Action | Joints, end-effector, gripper, whole-body action chunk | Train control outputs |
+| Time | frame, timestamp, episode, frequency | Bind multimodal temporal alignment |
 
-**补充元数据**：相机内外参、坐标系、机器人类型、字段映射、统计量、任务标签、数据来源标签。
+**Supplemental metadata**: Camera intrinsics/extrinsics, coordinate frames, robot type, field mapping, statistics, task labels, data-source labels.
 
-**建议插图**：留白放一张真实机器人画面，在画面周围标注视觉、状态、语言、动作、时间五类信息。
-
----
-
-## Slide 10｜动作维度与 embodiment
-
-**页面类型**：本体类型对比
-
-**标题**：同样叫 `action`，不同机器人含义并不一样
-
-**机械臂与移动操作**：
-
-- 单臂：末端 6D + gripper，或逐关节控制
-- 双臂：左右臂分别建模并保持同步
-- 移动操作：机械臂动作 + 底盘速度
-
-**人形与灵巧手**：
-
-- 双臂、躯干、头部、腿部构成高维全身控制
-- 灵巧手还包含多指关节或低维手势基元
-- 坐标系、控制频率和归一化必须与本体同步
-
-**页面结论**：手指、腿、腰和头是否进入 action，取决于任务与控制器；有些部件只作为 state 输入。
-
-**建议插图**：使用单臂、双臂、人形、移动操作四个机器人轮廓，在对应部件旁标出动作维度。
+**Suggested figure**: Leave space for a real robot frame; annotate vision, state, language, action, and time around it.
 
 ---
 
-## Slide 11｜LeRobot 数据契约
+## Slide 10｜Action dimensions and embodiment
 
-**页面类型**：文件结构图 + 三条说明
+**Page type**: Embodiment-type comparison
 
-**标题**：文件夹里的每个文件，都在描述轨迹的一部分
+**Title**: Even when both are called `action`, different robots mean different things
 
-**三条说明**：
+**Manipulators and mobile manipulation**:
 
-- MP4 保存观察画面
-- Parquet 保存状态、动作与时间索引
-- 元数据定义任务、本体、字段映射与统计量
+- Single arm: end-effector 6D + gripper, or per-joint control
+- Dual arm: left and right arms modeled separately and kept synchronized
+- Mobile manipulation: arm actions + base velocity
 
-**素材**：
+**Humanoids and dexterous hands**:
+
+- Dual arms, torso, head, and legs form high-dimensional whole-body control
+- Dexterous hands further include multi-finger joints or low-dimensional gesture primitives
+- Coordinate frames, control frequency, and normalization must stay synced with the embodiment
+
+**Page conclusion**: Whether fingers, legs, waist, and head enter `action` depends on the task and controller; some parts appear only as state inputs.
+
+**Suggested figure**: Use four robot outlines—single-arm, dual-arm, humanoid, mobile manipulation—and mark action dimensions next to the corresponding parts.
+
+---
+
+## Slide 11｜LeRobot data contract
+
+**Page type**: File-structure diagram + three notes
+
+**Title**: Every file in the folder describes part of the trajectory
+
+**Three notes**:
+
+- MP4 stores observation frames
+- Parquet stores state, action, and time indices
+- Metadata defines task, embodiment, field mapping, and statistics
+
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**来源**：LeRobot v2 数据格式。
+**Sources**: LeRobot v2 data format.
 
-**建议插图**：文件结构图占页面约三分之二，右侧用三条箭头说明 MP4、Parquet、metadata 的职责，并高亮 `modality.json` 和 `stats.json`。
+**Suggested figure**: File-structure diagram takes about two-thirds of the page; on the right, three arrows explain the roles of MP4, Parquet, and metadata, and highlight `modality.json` and `stats.json`.
 
 ---
 
-## Slide 11A｜一条 episode 的实际张量
+## Slide 11A｜Actual tensors of one episode
 
-**页面类型**：单条轨迹样例 + 字段说明
+**Page type**: Single-trajectory sample + field notes
 
-**标题**：把抽象的数据契约落到一条可读取的 episode
+**Title**: Bring the abstract data contract down to one readable episode
 
-**页面主张**：训练样本不是一个视频文件，而是同一时间轴上可互相索引的多模态张量和元数据。
+**Page claim**: A training sample is not a video file; it is mutually indexable multimodal tensors and metadata on the same timeline.
 
-**轨迹样例（示意 schema）**：
+**Trajectory sample (schematic schema)**:
 
 ```yaml
 observation.images.ego_view: [T, H, W, 3]
 observation.state:            [T, D_state]
 action:                       [T, D_action]
-task:                         "把物体放入盒子"
+task:                         "put the object in the box"
 timestamp:                    [T]
 episode_index:                7
 ```
 
-**字段如何被使用**：
+**How fields are used**:
 
-- `observation.images` 描述每个时刻看到的场景和交互变化
-- `observation.state` 描述关节、末端、夹爪或底盘等自身状态
-- `action` 是策略需要预测的控制目标，维度由 embodiment 决定
-- `timestamp`、`episode_index` 把视频帧、动作窗口和任务边界绑定起来
+- `observation.images` describe the scene and interaction change at each timestep
+- `observation.state` describe the robot’s own state—joints, end-effector, gripper, or base
+- `action` is the control target the policy must predict; dimensionality is set by embodiment
+- `timestamp` and `episode_index` bind video frames, action windows, and task boundaries
 
-**视觉要点（不超过 5 项）**：
+**Visual points (no more than 5)**:
 
-- 用一条横向时间轴连接 `frame_t`、`state_t`、`action_t`
-- 用颜色区分 observation、监督信号和索引字段
-- 右侧放一小段 `modality.json` / `stats.json` 字段摘录
-- 底部标出“缺动作只能做视觉学习，缺时间无法对齐监督”
+- Use one horizontal timeline to connect `frame_t`, `state_t`, and `action_t`
+- Use color to separate observation, supervision signal, and index fields
+- On the right, show a short excerpt of `modality.json` / `stats.json` fields
+- At the bottom, mark “missing action → vision-only learning; missing time → cannot align supervision”
 
-**素材/证据**：
+**Assets / evidence**:
 
-- Schema：`../evidence/schemas/lerobot_episode_minimum.json`
-- 文件结构图：`../evidence/flowcharts/page14_idm_gr00t_pipelines/lerobot_file_architecture.png`
-- 字段职责依据：LeRobot v2 数据格式；具体实验字段见工作区交接文档 §3.2–3.3
+- Schema: `../evidence/schemas/lerobot_episode_minimum.json`
+- File-structure diagram: `../evidence/flowcharts/page14_idm_gr00t_pipelines/lerobot_file_architecture.png`
+- Field-role basis: LeRobot v2 data format; concrete experiment fields are in the workspace handoff document §3.2–3.3
 
-**一句话带走**：只有当视觉、状态、动作、语言和时间能在同一 episode 内逐帧对应，样本才具备进入 VLA DataLoader 的基本条件。
+**One-line takeaway**: Only when vision, state, action, language, and time correspond frame-by-frame inside the same episode does a sample meet the basic condition for entering a VLA DataLoader.
 
 ---
 
-## Slide 12｜VLA 如何消费轨迹
+## Slide 12｜How a VLA consumes trajectories
 
-**页面类型**：模型架构图 + 右侧要点
+**Page type**: Model architecture diagram + right-side points
 
-**标题**：GR00T 把视觉、语言和状态变成动作块
+**Title**: GR00T turns vision, language, and state into action chunks
 
-**要点**：
+**Key points**:
 
-- 视觉与语言进入模型主干
-- 状态与 embodiment tag 约束动作语义
-- 动作头输出可执行 action chunk
+- Vision and language enter the model backbone
+- State and embodiment tag constrain action semantics
+- The action head outputs an executable action chunk
 
-**模型抽象**：
+**Model abstraction**:
 
 ```text
-(当前视觉, 语言, 本体状态, embodiment) → 未来动作块
+(current vision, language, embodiment state, embodiment) → future action chunk
 ```
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**来源**：GR00T N1 Technical Report。
+**Sources**: GR00T N1 Technical Report.
 
-**建议插图**：保留 GR00T 架构图作为主图，右侧把要点改成“看到了什么 / 要做什么 / 机器人现在怎样 / 输出怎么动”的通俗解释。
-
----
-
-# Part 3：具身智能数据合成的方法谱系
-
-## Slide 13｜Part 3 章节页
-
-**页面类型**：章节页
-
-**标题**：具身数据合成不是单线流程，而是多种输入—输出路径
-
-**副标题**：按环境、生成对象与动作监督来源统一比较。
-
-**建议插图**：章节页只放四类方法的四个关键词和一条分流线，风格参考参考 PPT 的“技术路线一/二/三/四”分隔页。
+**Suggested figure**: Keep the GR00T architecture diagram as the main figure; on the right, rephrase the points into plain language: “what was seen / what to do / how the robot is now / how the output moves.”
 
 ---
 
-## Slide 14｜四类主方法与两层横向评价
+# Part 3: Method taxonomy for embodied AI data synthesis
 
-**页面类型**：四类方法目录 + 横向评价层
+## Slide 13｜Part 3 section page
 
-**标题**：Part 3 先讲四类主方法，再统一比较动作监督与质量门
+**Page type**: Section page
 
-**四类主方法**：
+**Title**: Embodied data synthesis is not a single linear pipeline, but multiple input–output paths
 
-- A 仿真与轨迹重组：仿真专家轨迹、MimicGen
-- B 无动作视频世界模型 + IDM / latent action
-- C 动作条件世界模型
-- D World-Action Model（WAM）
+**Subtitle**: Compare uniformly by environment, generated object, and action-supervision source.
 
-**Part 3 页面顺序**：
+**Suggested figure**: On the section page, show only four keywords for the four method families and one branching line; style follows the reference PPT’s “technical route 1/2/3/4” divider pages.
 
-| 顺序 | 页面 | 讲什么 |
+---
+
+## Slide 14｜Four main method families and two cross-cutting evaluation layers
+
+**Page type**: Four-method catalog + cross-cutting evaluation layer
+
+**Title**: Part 3 first presents four main method families, then compares action supervision and quality gates uniformly
+
+**Four main method families**:
+
+- A Simulation and trajectory recombination: simulation expert trajectories, MimicGen
+- B Action-free video world model + IDM / latent action
+- C Action-conditioned world model
+- D World-Action Model (WAM)
+
+**Part 3 page order**:
+
+| Order | Page | What it covers |
 |---|---|---|
-| 1 | Slide 14 | 四类主方法与两条横向评价尺度 |
-| 2 | Slide 15 | 先区分“视频、动作条件视频、伪动作、完整轨迹”四个层级 |
-| 3 | Slide 16–17 | 方法 A：仿真/专家轨迹与示范重组 |
-| 4 | Slide 18 | 人类视频作为补充数据源，说明动作监督缺口 |
-| 5 | Slide 19–21 | 方法 B/C：无动作视频 + IDM，以及动作条件世界模型 |
-| 6 | Slide 22 | 方法 D：WAM 与 IDM 的方向差异 |
-| 7 | Slide 23–26 | 混合闭环、方法矩阵、质量门和主流趋势 |
+| 1 | Slide 14 | Four main method families and two cross-cutting evaluation axes |
+| 2 | Slide 15 | First distinguish four levels: “video, action-conditioned video, pseudo-action, full trajectory” |
+| 3 | Slide 16–17 | Method A: simulation / expert trajectories and demonstration recombination |
+| 4 | Slide 18 | Human video as a supplemental data source, explaining the action-supervision gap |
+| 5 | Slide 19–21 | Methods B/C: action-free video + IDM, and action-conditioned world models |
+| 6 | Slide 22 | Method D: directional difference between WAM and IDM |
+| 7 | Slide 23–26 | Hybrid closed loop, method matrix, quality gates, and mainstream trends |
 
-**两层横向评价**：
+**Two cross-cutting evaluation layers**:
 
-- 混合式闭环：不同方法如何协同
-- 质量门与主流趋势：什么样的数据可以验收
+- Hybrid closed loop: how different methods collaborate
+- Quality gates and mainstream trends: what kind of data can be accepted
 
-**页面结论**：Part 3 的分类依据是生成对象和动作监督来源；MimicGen 归入“仿真与轨迹重组”，人类视频作为补充数据源单独说明，不与四类主方法并列。
+**Page conclusion**: Part 3 classifies by generated object and action-supervision source; MimicGen belongs under “simulation and trajectory recombination”; human video is explained separately as a supplemental data source and is not listed alongside the four main families.
 
-**建议插图**：使用四条分流箭头：仿真/重组、无动作视频 + IDM、动作条件视频、WAM；每类只配一个代表项目示意图。
+**Suggested figure**: Use four branching arrows: simulation/recombination, action-free video + IDM, action-conditioned video, WAM; give each family only one representative project schematic.
 
 ---
 
-## Slide 15｜四个数据层级
+## Slide 15｜Four data levels
 
-**页面类型**：四列对比
+**Page type**: Four-column comparison
 
-**标题**：先问清楚：这到底是视频，还是轨迹？
+**Title**: Ask first: is this video, or a trajectory?
 
-| 层级 | 生成过程 | 动作监督 | VLA 可用性 |
+| Level | Generation process | Action supervision | VLA usability |
 |---|---|---|---|
-| 只有视觉 | 文本/首帧 → 视频 | 无控制监督 | 通常不能 |
-| 动作条件视频 | 真实/规划动作 → 未来视频 | 动作来自外部 | 需验证视频遵循 |
-| 伪动作轨迹 | 视频 → IDM/latent action | 模型伪标签 | 取决于标签质量 |
-| 完整轨迹 | 五类契约齐全 | 结构化动作 | 可进入训练接口 |
+| Vision only | Text / first frame → video | No control supervision | Usually no |
+| Action-conditioned video | Real / planned actions → future video | Actions come from outside | Must verify the video follows the actions |
+| Pseudo-action trajectory | Video → IDM / latent action | Model pseudo-labels | Depends on label quality |
+| Full trajectory | All five contracts present | Structured actions | Can enter the training interface |
 
-**建议插图**：四列分别放视频帧、动作箭头、视频 + 伪动作、完整数据包四个小图标，底部用一条从“不可直接训练”到“可进入接口”的箭头。
-
----
-
-## Slide 16｜方法 A-1：仿真与专家轨迹
-
-**页面类型**：方案 / 边界左右对比
-
-**标题**：仿真能同时生成画面、状态和动作
-
-**方案**：Isaac Sim、MuJoCo、SAPIEN、RoboSuite、LIBERO；脚本、规划器或专家策略产生轨迹；域随机化扩大场景覆盖。
-
-**优势**：动作监督可靠、规模化容易、状态完整。
-
-**风险**：接触、材质、传感器和动力学存在 sim2real gap。
-
-**验收**：仿真成功率、碰撞率、轨迹可执行性、真机迁移成功率。
-
-**讲解方式**：先用一句话解释“模拟器知道机器人每个关节在哪里”，再讲 sim2real gap；不要一上来罗列仿真器名称。
-
-**素材位**：优先放置仿真器中的“场景随机化 → 专家 rollout → 轨迹导出”截图或官方流程图；如果没有合适图片，使用原生三步流程图，不让低清论文截图占据主视觉。
+**Suggested figure**: Four columns with small icons for video frames, action arrows, video + pseudo-action, and a full data package; at the bottom, an arrow from “not directly trainable” to “can enter the interface.”
 
 ---
 
-## Slide 17｜方法 A-2：MimicGen 与示范重组
+## Slide 16｜Method A-1: Simulation and expert trajectories
 
-**页面类型**：输入—机制—输出
+**Page type**: Approach / boundary left–right comparison
 
-**标题**：MimicGen 把一次示范变成多种场景
+**Title**: Simulation can generate frames, state, and actions together
 
-**输入与机制**：真实/仿真示范；按对象相对位姿切分子任务；场景随机化后变换、拼接和回放。
+**Approach**: Isaac Sim, MuJoCo, SAPIEN, RoboSuite, LIBERO; scripts, planners, or expert policies produce trajectories; domain randomization expands scene coverage.
 
-**输出与风险**：保留可执行动作与状态结构；组合空间受技能原语限制；回放失败和碰撞必须筛除。
+**Strengths**: Reliable action supervision, easy to scale, complete state.
 
-**动作监督来源**：示范轨迹经过重定向和回放。
+**Risks**: Contact, materials, sensors, and dynamics leave a sim2real gap.
 
-**来源**：MimicGen paper / official implementation。
+**Acceptance**: Simulation success rate, collision rate, trajectory executability, real-robot transfer success rate.
 
-**建议插图**：放“一个原始示范 → 三个不同物体位姿/场景 → 三条回放轨迹”的连续图，强调动作来自示范重定向。
+**Presenter note**: First explain in one sentence that “the simulator knows where every robot joint is,” then discuss the sim2real gap; do not open by listing simulator names.
 
----
-
-## Slide 18｜补充数据源：人类视频参与机器人学习
-
-**页面类型**：转换路径 / 风险左右对比
-
-**标题**：人类视频能教任务，但不能直接教机器人怎么动
-
-**转换路径**：手部/人体姿态估计、对象跟踪、3D 重建、接触推断、机器人 retargeting、语言步骤补全。
-
-**风险**：视角和遮挡导致动作歧义；人体动作与机器人控制空间不等价；必须做仿真或真机可执行性检查。
-
-**动作监督来源**：姿态估计、优化和机器人回放，不是原始视频直接提供。
-
-**建议插图**：三帧故事图：人类演示 → 手部/人体关键点 → 机器人回放；中间标注“需要 retargeting”。
+**Asset slot**: Prefer screenshots or official flowcharts of “scene randomization → expert rollout → trajectory export” inside a simulator; if no suitable image exists, use a native three-step flowchart and do not let low-resolution paper screenshots dominate the visual.
 
 ---
 
-## Slide 19｜方法 B-1：无动作条件世界模型
+## Slide 17｜Method A-2: MimicGen and demonstration recombination
 
-**页面类型**：三列流程
+**Page type**: Input—mechanism—output
 
-**标题**：无动作视频模型只回答“接下来可能发生什么”
+**Title**: MimicGen turns one demonstration into many scenes
 
-**输入**：任务文本、首帧与初始场景。
+**Input and mechanism**: Real / simulated demonstrations; segment subtasks by object-relative pose; after scene randomization, transform, stitch, and replay.
 
-**生成对象**：可能的视觉未来，不直接产生机器人动作。
+**Output and risks**: Keeps executable actions and state structure; composition space is limited by skill primitives; replay failures and collisions must be filtered out.
 
-**补齐路径**：IDM 恢复动作，再封装为完整轨迹。
+**Action-supervision source**: Demonstration trajectories after retargeting and replay.
 
-**典型路线**：DreamGen / Cosmos Predict2 无动作条件路径。
+**Sources**: MimicGen paper / official implementation.
 
-**建议插图**：首帧在左、三到五张生成关键帧向右展开；下方单独标注“动作监督缺失，需要 IDM”。
+**Suggested figure**: A sequence of “one original demo → three different object poses/scenes → three replay trajectories,” emphasizing that actions come from demonstration retargeting.
 
 ---
 
-## Slide 20｜方法 C：动作条件世界模型
+## Slide 18｜Supplemental data source: human video in robot learning
 
-**页面类型**：宽流程图
+**Page type**: Conversion path / risk left–right comparison
 
-**标题**：动作条件模型回答“执行这组动作后会看到什么”
+**Title**: Human video can teach the task, but cannot directly teach the robot how to move
 
-**流程**：真实轨迹/规划器动作 + 首帧 → Action Conditioner → Cosmos Predict2 → 动作条件未来视频。
+**Conversion path**: Hand / human pose estimation, object tracking, 3D reconstruction, contact inference, robot retargeting, language-step completion.
 
-**要点**：
+**Risks**: Viewpoint and occlusion create action ambiguity; human motion is not equivalent to the robot control space; simulation or real-robot executability checks are required.
 
-- 动作来自真实轨迹、规划器或策略
-- 模型学习 `observation + action → future observation`
-- 无需 IDM，但仍需验证动作遵循与物理一致性
+**Action-supervision source**: Pose estimation, optimization, and robot replay—not provided directly by the raw video.
 
-**素材**：
+**Suggested figure**: Three-frame story: human demonstration → hand / body keypoints → robot replay; mark “retargeting required” in the middle.
+
+---
+
+## Slide 19｜Method B-1: Action-free world models
+
+**Page type**: Three-column flow
+
+**Title**: Action-free video models only answer “what might happen next”
+
+**Input**: Task text, first frame, and initial scene.
+
+**Generated object**: Possible visual futures; no robot actions are produced directly.
+
+**Completion path**: IDM recovers actions, then packages them into a full trajectory.
+
+**Typical routes**: DreamGen / Cosmos Predict2 action-free paths.
+
+**Suggested figure**: First frame on the left, three to five generated keyframes expanding to the right; separately annotate below “action supervision missing; IDM required.”
+
+---
+
+## Slide 20｜Method C: Action-conditioned world models
+
+**Page type**: Wide flowchart
+
+**Title**: Action-conditioned models answer “what will be seen after executing this action set”
+
+**Flow**: Real-trajectory / planner actions + first frame → Action Conditioner → Cosmos Predict2 → action-conditioned future video.
+
+**Key points**:
+
+- Actions come from real trajectories, a planner, or a policy
+- The model learns `observation + action → future observation`
+- No IDM is needed, but action following and physical consistency still must be verified
+
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**来源**：Cosmos Predict2 action-conditioned、V-JEPA 2-AC。
+**Sources**: Cosmos Predict2 action-conditioned, V-JEPA 2-AC.
 
-**建议插图**：在首帧和未来帧之间叠加真实动作箭头或末端轨迹；右下角留白放“动作来自真实轨迹/规划器”。
+**Suggested figure**: Overlay real action arrows or end-effector trajectories between the first frame and future frames; leave space at the lower right for “actions from real trajectories / planner.”
 
 ---
 
-## Slide 21｜方法 B-2：IDM / latent action 动作恢复
+## Slide 21｜Method B-2: IDM / latent action recovery
 
-**页面类型**：宽流程图
+**Page type**: Wide flowchart
 
-**标题**：IDM 再回答“从画面变化反推出什么动作”
+**Title**: IDM then answers “what action can be inferred from the visual change”
 
-**流程**：视频 → 多帧视觉与本体条件 → 16-step action chunk → 反归一化/字段恢复/滑窗平均 → episode。
+**Flow**: Video → multi-frame vision and embodiment conditioning → 16-step action chunk → denormalization / field recovery / sliding-window average → episode.
 
-**要点**：
+**Key points**:
 
-- 输入多时刻视觉与 embodiment 条件
-- 输出固定长度 action chunk
-- 写回动作是模型伪标签，不是真实动作日志
+- Input multi-timestep vision and embodiment conditioning
+- Output a fixed-length action chunk
+- Written-back actions are model pseudo-labels, not real action logs
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**来源**：DreamGen IDM code / README。
+**Sources**: DreamGen IDM code / README.
 
-**建议插图**：用连续视频帧连接到 16-step action chunk 曲线，再连接到 LeRobot episode；把“伪动作”用醒目颜色标出。
+**Suggested figure**: Connect consecutive video frames to a 16-step action-chunk curve, then to a LeRobot episode; mark “pseudo-action” in a conspicuous color.
 
 ---
 
-## Slide 22｜WAM 与 IDM 的方向差异
+## Slide 22｜Directional difference between WAM and IDM
 
-**页面类型**：三模型小图 + 方向对比
+**Page type**: Three small model figures + direction comparison
 
-**标题**：WAM 将世界表征直接用于动作预测，与 IDM 的方向相反
+**Title**: WAM uses world representations directly for action prediction—the opposite direction of IDM
 
-**方向对比**：
+**Direction comparison**:
 
 ```text
-IDM：未来视觉变化 → 动作
-WAM：当前视觉/世界特征 → 动作
+IDM: future visual change → action
+WAM: current vision / world features → action
 ```
 
-**共同约束**：动作空间、输入帧数、时间窗口和 embodiment schema 必须对齐。
+**Shared constraints**: Action space, input frame count, time window, and embodiment schema must align.
 
-**模型**：FastWAM、LingBot-VA、Mimic-Video。
+**Models**: FastWAM, LingBot-VA, Mimic-Video.
 
-**素材**：
+**Assets**:
 
 - `$WORKSPACE/<local-path>`
 - `$WORKSPACE/<local-path>`
 - `$WORKSPACE/<local-path>`
 
-**建议插图**：三张项目图只保留各自最核心的一段，底部用粗箭头对比“IDM：未来视觉 → 动作”和“WAM：世界表征 → 动作”，避免完整长图缩得过小。
+**Suggested figure**: Keep only the most core segment of each of the three project figures; at the bottom, use bold arrows to contrast “IDM: future vision → action” and “WAM: world representation → action,” avoiding full long figures shrunk too small.
 
 ---
 
-## Slide 23｜混合式闭环
+## Slide 23｜Hybrid closed loop
 
-**页面类型**：横向流程
+**Page type**: Horizontal flow
 
-**标题**：工程上通常把几种方法拼成一条闭环
+**Title**: In engineering practice, several methods are usually composed into one closed loop
 
-**流程**：真实轨迹校准 → 仿真补结构与规模 → 世界模型补视觉变化 → IDM/WAM 补或消费动作 → 自动质量门 → VLA 训练 → 失败样本回流。
+**Flow**: Real trajectories calibrate → simulation adds structure and scale → world models add visual change → IDM/WAM add or consume actions → automatic quality gates → VLA training → failed samples flow back.
 
-**页面结论**：不同方法承担不同职责，不能用一种方法替代整个数据闭环。
+**Page conclusion**: Different methods own different responsibilities; one method cannot replace the entire data loop.
 
-**建议插图**：采用“真实数据锚点—仿真扩规模—世界模型补视觉—动作模块—质量门—训练—回流”的环形流程。
+**Suggested figure**: Use a ring flow of “real-data anchor — simulation for scale — world model for vision — action module — quality gate — training — feedback.”
 
 ---
 
-## Slide 24｜动作监督来源对比
+## Slide 24｜Action-supervision source comparison
 
-**页面类型**：方法矩阵
+**Page type**: Method matrix
 
-**标题**：比较方法时，先看动作监督是不是可靠
+**Title**: When comparing methods, first ask whether action supervision is reliable
 
-| 方法 | 动作来源 | 可直接训 VLA | 主要价值 |
+| Method | Action source | Can train VLA directly | Main value |
 |---|---|---|---|
-| 仿真/专家 | 模拟器或控制器 | 是 | 规模与结构 |
-| MimicGen | 示范重定向 | 是 | 任务组合 |
-| 人类视频 | 姿态/retargeting | 条件式 | 场景覆盖 |
-| 无动作世界模型 | 无，需 IDM | 否 | 视觉未来 |
-| 动作条件世界模型 | 真实/规划动作 | 条件式 | 动作—视觉对齐 |
-| IDM | 模型伪标签 | 条件式 | 补动作监督 |
-| WAM | 轨迹监督 | 是 | 直接动作预测 |
+| Simulation / expert | Simulator or controller | Yes | Scale and structure |
+| MimicGen | Demonstration retargeting | Yes | Task composition |
+| Human video | Pose / retargeting | Conditional | Scene coverage |
+| Action-free world model | None; needs IDM | No | Visual futures |
+| Action-conditioned world model | Real / planned actions | Conditional | Action–vision alignment |
+| IDM | Model pseudo-labels | Conditional | Fill in action supervision |
+| WAM | Trajectory supervision | Yes | Direct action prediction |
 
-**建议插图**：表格增加“动作来源”图标列，使用真实轨迹、模拟器、IDM、规划器四种图标。
-
----
-
-## Slide 25｜质量门
-
-**页面类型**：六步流程
-
-**标题**：合成数据要过六道门，最后才看控制收益
-
-**六层**：
-
-1. 文件与解码
-2. 视觉一致性
-3. 时间对齐
-4. 动作/状态合法
-5. 训练加载
-6. 策略成功率
-
-**页面结论**：画质、视频相似度和 loss 都不能单独证明数据有用。
-
-**建议插图**：六道门分别配视频播放器、帧时间轴、动作曲线、schema 文件、DataLoader、机器人 rollout 图标。
+**Suggested figure**: Add an “action source” icon column to the table, using four icons: real trajectory, simulator, IDM, planner.
 
 ---
 
-## Slide 26｜主流路线与未来
+## Slide 25｜Quality gates
 
-**页面类型**：当前主流 / 未来方向
+**Page type**: Six-step flow
 
-**标题**：主流不是单一模型，而是混合路线
+**Title**: Synthetic data must pass six gates; only then look at control gains
 
-**当前主流**：真实轨迹作为控制锚点；仿真提供结构化动作和规模；生成模型扩大视觉、场景和长尾覆盖。
+**Six layers**:
 
-**未来方向**：action-conditioned world model、数字孪生、仿真动作 + 神经渲染、跨 embodiment schema、失败驱动生成、以下游成功率评价。
+1. Files and decoding
+2. Visual consistency
+3. Temporal alignment
+4. Action / state legality
+5. Training load
+6. Policy success rate
 
-**建议插图**：左侧用三层堆叠表现“真实锚点 / 仿真规模 / 生成视觉”，右侧用时间轴表示未来趋势。
+**Page conclusion**: Image quality, video similarity, and loss alone cannot prove that data is useful.
 
----
-
-# Part 4：工程验证与可落地边界
-
-## Slide 27｜案例章节页
-
-**页面类型**：章节页
-
-**标题**：工程案例：两条视频合成链路
-
-**副标题**：DreamGen + IDM + GR00T；Cosmos Action-Conditioned Bridge。
-
-**建议插图**：章节页只放两条简化链路的首尾节点，左边 DreamGen + IDM，右边真实动作 + Cosmos；不要在章节页塞结果图。
+**Suggested figure**: Give the six gates icons for a video player, frame timeline, action curve, schema file, DataLoader, and robot rollout.
 
 ---
 
-## Slide 28｜DreamGen 总链路
+## Slide 26｜Mainstream routes and the future
 
-**页面类型**：原生单行流程
+**Page type**: Current mainstream / future directions
 
-**标题**：案例一贯通了“视频生成—动作恢复—轨迹封装—VLA 微调”
+**Title**: The mainstream is not a single model, but a hybrid route
 
-**流程**：首帧 + 指令 → DreamGen 视频 → IDM 伪动作 → LeRobot 轨迹 → GR00T 微调。
+**Current mainstream**: Real trajectories as the control anchor; simulation provides structured actions and scale; generative models expand vision, scene, and long-tail coverage.
 
-**页面结论**：实测重点不是视频数量，而是五类契约能否贯通到训练加载。
+**Future directions**: Action-conditioned world models, digital twins, simulated actions + neural rendering, cross-embodiment schema, failure-driven generation, evaluation by downstream success rate.
 
-**来源**：本地 DreamGen / GR00T 代码与运行记录。
-
-**建议插图**：每个节点旁留一个小素材位：首帧、生成帧、动作曲线、数据目录、训练曲线；主流程仍用原生可编辑箭头。
+**Suggested figure**: On the left, three stacked layers for “real anchor / simulation scale / generative vision”; on the right, a timeline for future trends.
 
 ---
 
-## Slide 29｜文本条件视频结果
+# Part 4: Engineering validation and deployable boundaries
 
-**页面类型**：输入首帧 + 生成关键帧
+## Slide 27｜Case-study section page
 
-**标题**：文本条件视频验证了任务语义到视觉未来的生成链路
+**Page type**: Section page
 
-**要点**：
+**Title**: Engineering cases: two video-synthesis pipelines
 
-- 生成 126 条视频
-- 每条轨迹必须使用匹配的首帧与指令
-- 画面可用性仍需结合任务和动作质量评估
+**Subtitle**: DreamGen + IDM + GR00T; Cosmos Action-Conditioned Bridge.
 
-**素材**：
+**Suggested figure**: On the section page, show only the start and end nodes of the two simplified pipelines—DreamGen + IDM on the left, real actions + Cosmos on the right; do not pack result figures onto the section page.
+
+---
+
+## Slide 28｜DreamGen end-to-end pipeline
+
+**Page type**: Native single-row flow
+
+**Title**: Case 1 runs through “video generation—action recovery—trajectory packaging—VLA fine-tuning”
+
+**Flow**: First frame + instruction → DreamGen video → IDM pseudo-actions → LeRobot trajectory → GR00T fine-tuning.
+
+**Page conclusion**: The measured focus is not video count, but whether the five contracts can connect through to training load.
+
+**Sources**: Local DreamGen / GR00T code and run records.
+
+**Suggested figure**: Beside each node, leave a small asset slot: first frame, generated frames, action curve, data directory, training curve; keep the main flow as native editable arrows.
+
+---
+
+## Slide 29｜Text-conditioned video results
+
+**Page type**: Input first frame + generated keyframes
+
+**Title**: Text-conditioned video validates the generation path from task semantics to visual futures
+
+**Key points**:
+
+- Generated 126 videos
+- Each trajectory must use a matching first frame and instruction
+- Frame usability still requires joint evaluation of task and action quality
+
+**Assets**:
 
 - `$WORKSPACE/<local-path>`
 - `$WORKSPACE/<local-path>`
 
-**建议插图**：左侧一张首帧，右侧 3–5 张生成关键帧；下方留白给“任务文本”和“生成数量”，不要把关键帧缩成一张小缩略图。
+**Suggested figure**: One first frame on the left, 3–5 generated keyframes on the right; leave space below for “task text” and “generation count”; do not shrink keyframes into one tiny thumbnail.
 
 ---
 
-## Slide 30｜IDM 写回动作
+## Slide 30｜IDM action write-back
 
-**页面类型**：宽流程图
+**Page type**: Wide flowchart
 
-**标题**：IDM 写回动作时，字段、统计量和时间窗口必须同步
+**Title**: When IDM writes actions back, fields, statistics, and time windows must stay in sync
 
-**流程**：126 条 MP4 + 任务文本 → 预处理与视角对齐 → LeRobot `.data` → IDM 多帧推理 → 反归一化与重叠窗口平均 → `.data_idm` episode。
+**Flow**: 126 MP4s + task text → preprocessing and view alignment → LeRobot `.data` → IDM multi-frame inference → denormalization and overlapping-window average → `.data_idm` episode.
 
-**要点**：多帧条件预测 16-step action chunk；动作尺度恢复；重叠窗口平均后写回。
+**Key points**: Multi-frame conditioning predicts a 16-step action chunk; restore action scale; average overlapping windows, then write back.
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**建议插图**：在宽流程图下方留一个动作曲线小窗，用来说明 16-step action chunk、反归一化和滑窗平均分别发生在哪里。
+**Suggested figure**: Under the wide flowchart, leave a small action-curve window explaining where the 16-step action chunk, denormalization, and sliding-window average each happen.
 
 ---
 
-## Slide 31｜GR00T 的统一数据接口
+## Slide 31｜GR00T’s unified data interface
 
-**页面类型**：数据层级图
+**Page type**: Data-layer diagram
 
-**标题**：GR00T 用统一数据接口承接多来源、多 embodiment 轨迹
+**Title**: GR00T uses a unified data interface to accept multi-source, multi-embodiment trajectories
 
-**要点**：
+**Key points**:
 
-- 真实、仿真、人类视频与 Neural Trajectories 是不同数据来源
-- 统一 schema 和 embodiment tag 后才能进入同一训练接口
-- 微调只是完整可训练路径中的一种
+- Real, simulation, human video, and Neural Trajectories are different data sources
+- Only after a unified schema and embodiment tags can they enter the same training interface
+- Fine-tuning is only one of the complete trainable paths
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**建议插图**：左侧放监督矩阵，右侧留白画“数据来源 → 统一 modality/schema → GR00T action head”的三段箭头。
+**Suggested figure**: Put the supervision matrix on the left; on the right, leave space for a three-stage arrow: “data sources → unified modality/schema → GR00T action head.”
 
 ---
 
-## Slide 31A｜GR00T 原版可训练路径
+## Slide 31A｜GR00T’s original trainable path
 
-**页面类型**：通用训练闭环图 + 当前案例定位
+**Page type**: General training closed-loop diagram + current case positioning
 
-**标题**：DreamGen 只是数据来源之一，GR00T 本身有完整的通用训练路径
+**Title**: DreamGen is only one data source; GR00T itself has a complete general training path
 
-**页面主张**：GR00T 的核心是把多来源具身数据统一成可训练接口，再通过预训练、任务后训练和 rollout 迭代策略；当前实验只覆盖其中的“合成轨迹接入 + 后训练”一段。
+**Page claim**: GR00T’s core is unifying multi-source embodied data into a trainable interface, then iterating the policy via pretraining, task post-training, and rollout; the current experiment covers only the “synthetic-trajectory ingest + post-training” segment.
 
-**通用路径**：
+**General path**:
 
 ```text
-真实轨迹 / 仿真轨迹 / 人类视频 / Neural Trajectories
-        → 统一 LeRobot schema + embodiment adapter
-        → 通用 VLA 预训练
-        → 目标机器人或任务后训练
-        → 仿真/真机 rollout 验证
-        → 失败样本回流与数据再采集
+Real trajectories / simulated trajectories / human video / Neural Trajectories
+        → Unified LeRobot schema + embodiment adapter
+        → General VLA pretraining
+        → Target-robot or task post-training
+        → Simulation / real-robot rollout validation
+        → Failed-sample feedback and data re-collection
 ```
 
-**需要讲清的边界**：
+**Boundaries to make clear**:
 
-- GR00T 是 VLA 训练与动作预测系统，不等同于 DreamGen
-- DreamGen 提供候选视觉未来或 Neural Trajectory，不能替代 schema 对齐
-- Cosmos action-conditioned 是独立的视频生成路径，动作条件来自外部轨迹
-- 当前案例没有覆盖通用预训练和 rollout 收益评估
+- GR00T is a VLA training and action-prediction system; it is not the same as DreamGen
+- DreamGen provides candidate visual futures or Neural Trajectories; it cannot replace schema alignment
+- Cosmos action-conditioned is an independent video-generation path; action conditioning comes from external trajectories
+- The current case does not cover general pretraining or rollout-gain evaluation
 
-**视觉要点（不超过 5 项）**：
+**Visual points (no more than 5)**:
 
-- 画六节点闭环，突出 `schema/adapter` 是共同入口
-- 用虚线框标出“本次实验覆盖范围”
-- 预训练与后训练使用不同颜色，避免被看成同一步
-- rollout 失败沿回流箭头返回数据侧
+- Draw a six-node closed loop; highlight `schema/adapter` as the shared entry
+- Use a dashed box to mark “scope covered by this experiment”
+- Use different colors for pretraining and post-training so they are not seen as one step
+- Rollout failures return to the data side along the feedback arrow
 
-**素材/证据**：
+**Assets / evidence**:
 
-- GR00T 流程图：`../evidence/flowcharts/page14_idm_gr00t_pipelines/gr00t_pipeline.png`
-- 训练接口参考：`../evidence/flowcharts/page14_idm_gr00t_pipelines/gr00t_01_training_pipeline.png`
-- 训练路径依据：GR00T N1 Technical Report；数据层级和边界见 `../manifests/source-of-truth.md`
+- GR00T flowchart: `../evidence/flowcharts/page14_idm_gr00t_pipelines/gr00t_pipeline.png`
+- Training-interface reference: `../evidence/flowcharts/page14_idm_gr00t_pipelines/gr00t_01_training_pipeline.png`
+- Training-path basis: GR00T N1 Technical Report; data layers and boundaries are in `../manifests/source-of-truth.md`
 
-**一句话带走**：本项目验证的是 GR00T 通用路径中的一个接入切片，不应把一次合成数据微调等同于完整 VLA 能力或策略收益。
+**One-line takeaway**: This project validates one ingest slice of GR00T’s general path; do not equate one synthetic-data fine-tune with full VLA capability or policy gains.
 
 ---
 
-## Slide 32｜GR00T 当前训练接口
+## Slide 32｜GR00T’s current training interface
 
-**页面类型**：宽流程图
+**Page type**: Wide flowchart
 
-**标题**：当前实测链路把合成轨迹作为 LeRobot 数据集进入 GR00T
+**Title**: The current measured pipeline feeds synthetic trajectories into GR00T as a LeRobot dataset
 
-**流程**：`.data_idm` → DataConfig → DataLoader → GR00T-N1-2B → 后训练微调 → checkpoint。
+**Flow**: `.data_idm` → DataConfig → DataLoader → GR00T-N1-2B → post-training fine-tune → checkpoint.
 
-**要点**：数据集 ID、本体标签、模态映射、状态/动作维度和统计量必须与配置一致；loss 不能替代成功率。
+**Key points**: Dataset ID, embodiment tags, modality mapping, state/action dimensions, and statistics must match the config; loss cannot replace success rate.
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**建议插图**：宽流程图下方预留配置文件小截图位置，展示 `DataConfig`、`modality.json` 或 `stats.json` 的关键字段，不展示大段代码。
+**Suggested figure**: Under the wide flowchart, reserve space for a small config screenshot showing key fields from `DataConfig`, `modality.json`, or `stats.json`; do not show large code blocks.
 
 ---
 
-## Slide 33｜案例一结果
+## Slide 33｜Case 1 results
 
-**页面类型**：结果图 + 三条证据
+**Page type**: Result figure + three pieces of evidence
 
-**标题**：案例一已形成 126 个带伪动作的 episode，并被训练链路读取
+**Title**: Case 1 has produced 126 episodes with pseudo-actions, and the training pipeline can read them
 
-**已验证**：
+**Verified**:
 
-- 126 条视频对应 126 个 IDM episode
-- 完成格式转换与 GR00T 数据加载
-- 尚缺真实任务成功率对照
+- 126 videos correspond to 126 IDM episodes
+- Format conversion and GR00T data loading completed
+- Still missing real-task success-rate controls
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**建议插图**：结果图旁留一个小型计数指标区，只放“126 videos / 126 episodes / loaded by GR00T”三项，不把它们写成策略收益。
+**Suggested figure**: Beside the result figure, leave a small count-metric area with only “126 videos / 126 episodes / loaded by GR00T”; do not write them as policy gains.
 
 ---
 
-## Slide 33A｜DreamGen 实验卡片：配置、证据与边界
+## Slide 33A｜DreamGen experiment card: config, evidence, and boundaries
 
-**页面类型**：三栏实验卡片
+**Page type**: Three-column experiment card
 
-**标题**：这次实验跑通了数据接入，但还没有回答控制收益
+**Title**: This experiment ran data ingest through, but has not yet answered control gains
 
-**页面主张**：把运行配置、已经确认的工程事实和仍待验证的问题并列展示，避免把“流程完成”误读为“策略有效”。
+**Page claim**: Show run config, confirmed engineering facts, and still-open questions side by side, so “pipeline completed” is not misread as “policy effective.”
 
-**配置**：
+**Config**:
 
-- 输入/输出：126 条视频 → 126 个 IDM episode；LeRobot `.data_idm`
-- 本体与训练：GR1；GR00T N1-2B；20,000 steps；2 GPU
-- 数据接口：`gr1_arms_waist`、`decord`、batch size 8/GPU；保存间隔 1,000 steps
+- Input / output: 126 videos → 126 IDM episodes; LeRobot `.data_idm`
+- Embodiment and training: GR1; GR00T N1-2B; 20,000 steps; 2 GPU
+- Data interface: `gr1_arms_waist`, `decord`, batch size 8/GPU; save interval 1,000 steps
 
-**已经证明**：
+**Already proven**:
 
-- 视频生成、预处理和 IDM 动作写回流程完成
-- 126 个 episode 可由 GR00T DataLoader 读取
-- 模型完成反向传播并达到 20k steps；loss 曲线已导出
+- Video generation, preprocessing, and IDM action write-back completed
+- 126 episodes can be read by the GR00T DataLoader
+- The model completed backprop and reached 20k steps; the loss curve has been exported
 
-**尚未证明**：
+**Not yet proven**:
 
-- 合成轨迹优于真实或仿真数据
-- rollout 成功率、鲁棒性或跨场景泛化提升
-- IDM 伪动作等价于真实控制日志
+- Synthetic trajectories outperform real or simulated data
+- Gains in rollout success rate, robustness, or cross-scene generalization
+- IDM pseudo-actions are equivalent to real control logs
 
-**视觉要点（不超过 5 项）**：
+**Visual points (no more than 5)**:
 
-- 三栏标题固定为“配置 / 已证明 / 尚未证明”
-- 配置栏用小型数字卡展示 `126 / 126 / 20k`
-- 已证明栏用实心勾，待验证栏用留白占位
-- 底部加证据边界线：`loss 下降 ≠ 控制收益`
+- Three column titles fixed as “Config / Proven / Not yet proven”
+- Config column uses small number cards for `126 / 126 / 20k`
+- Proven column uses solid checkmarks; pending column uses blank placeholders
+- At the bottom, add an evidence boundary line: `loss drop ≠ control gains`
 
-**素材/证据**：
+**Assets / evidence**:
 
-- 训练曲线：`../evidence/plots/gr00t_eval175_20k_loss.png`
-- 计数与状态：`../manifests/claim-status.md`（S1–S5）
-- 产物边界：`../manifests/artifacts.md`（A2、A4、A7）；详细配置见工作区交接文档 §6.3–6.4
+- Training curve: `../evidence/plots/gr00t_eval175_20k_loss.png`
+- Counts and status: `../manifests/claim-status.md` (S1–S5)
+- Artifact boundaries: `../manifests/artifacts.md` (A2, A4, A7); detailed config is in the workspace handoff document §6.3–6.4
 
-**一句话带走**：20k 微调证明的是数据和训练接口可运行，控制效果必须由独立 rollout 与真实/仿真基线对照回答。
+**One-line takeaway**: 20k fine-tuning proves that data and the training interface can run; control effects must be answered by independent rollouts against real/simulation baselines.
 
 ---
 
-## Slide 34｜GR00T loss 曲线
+## Slide 34｜GR00T loss curve
 
-**页面类型**：曲线图 + 证据边界
+**Page type**: Curve figure + evidence boundary
 
-**标题**：GR00T 训练到 20k steps，但 loss 下降不等于策略已经提升
+**Title**: GR00T trained to 20k steps, but a loss drop does not mean the policy has improved
 
-**曲线说明**：证明数据可加载、梯度可更新、训练可持续。
+**Curve note**: Proves data can load, gradients can update, and training can continue.
 
-**尚未证明**：需要 rollout 与同基线对照；最终指标应是成功率、鲁棒性和泛化。
+**Not yet proven**: Needs rollouts against the same baseline; final metrics should be success rate, robustness, and generalization.
 
-**素材**：
+**Assets**:
 
 `$WORKSPACE/<local-path>`
 
-**建议插图**：曲线图旁留白给同基线或 rollout 成功率；没有对照数据前，保留“训练证据”标签，不添加“效果提升”箭头。
+**Suggested figure**: Beside the curve, leave space for same-baseline or rollout success rate; until control data exists, keep a “training evidence” label and do not add an “effect improved” arrow.
 
 ---
 
-## Slide 35｜Cosmos Bridge 动作条件链路
+## Slide 35｜Cosmos Bridge action-conditioned pipeline
 
-**页面类型**：原生双输入流程图
+**Page type**: Native dual-input flowchart
 
-**标题**：案例二直接使用真实 Bridge 动作条件生成未来视频
+**Title**: Case 2 uses real Bridge actions directly to condition future-video generation
 
-**输入**：Bridge test/13 首帧 + 真实 annotation action 序列。
+**Input**: Bridge test/13 first frame + real annotation action sequence.
 
-**流程**：首帧、真实 action → Action Conditioner → Cosmos Predict2 2B → 生成未来视频。
+**Flow**: First frame, real action → Action Conditioner → Cosmos Predict2 2B → generate future video.
 
-**页面结论**：动作标签沿用真实轨迹，不经过 IDM；双卡 A100 跑通官方推理路径。
+**Page conclusion**: Action labels reuse the real trajectory and do not go through IDM; dual A100 cards ran the official inference path.
 
-**来源**：Cosmos Predict2 README / 本地运行记录。
+**Sources**: Cosmos Predict2 README / local run records.
 
-**建议插图**：原生双输入流程图左侧放首帧缩略图和动作序列缩略图，右侧留模型输出位置；动作来源用“真实 annotation”标签突出。
+**Suggested figure**: On the left of the native dual-input flowchart, place a first-frame thumbnail and an action-sequence thumbnail; leave space on the right for model output; highlight the action source with a “real annotation” tag.
 
 ---
 
-## Slide 36｜Cosmos Bridge 结果
+## Slide 36｜Cosmos Bridge results
 
-**页面类型**：动作曲线 + 视频关键帧
+**Page type**: Action curve + video keyframes
 
-**标题**：动作条件链路已生成对应视频，但当前只验证单条样本
+**Title**: The action-conditioned pipeline has generated matching video, but currently only a single sample is validated
 
-**结果**：
+**Results**:
 
-- 输入 24 帧，640×480，3 FPS
-- 输出 13 帧，640×480，4 FPS
-- 动作来自真实 annotation，未经过 IDM
+- Input 24 frames, 640×480, 3 FPS
+- Output 13 frames, 640×480, 4 FPS
+- Actions come from real annotation; no IDM
 
-**素材**：
+**Assets**:
 
 - `$WORKSPACE/<local-path>`
 - `$WORKSPACE/<local-path>`
 
-**建议插图**：左侧动作曲线、右侧生成视频关键帧，中间用同一时间轴对齐；下方留白写输入/输出帧数、分辨率和 FPS。
+**Suggested figure**: Action curve on the left, generated video keyframes on the right, aligned on the same timeline in the middle; leave space below for input/output frame counts, resolution, and FPS.
 
 ---
 
-## Slide 37｜工程证据边界
+## Slide 37｜Engineering evidence boundary
 
-**页面类型**：已证明 / 尚未证明
+**Page type**: Proven / not yet proven
 
-**标题**：工程验证建立了链路证据，但没有越过下游收益边界
+**Title**: Engineering validation established pipeline evidence, but has not crossed the downstream-gain boundary
 
-**已经证明**：两类官方/代码路径能够运行；视频、动作、LeRobot 与训练接口可连接；GR00T 能读取并训练合成轨迹。
+**Already proven**: Two official/code paths can run; video, action, LeRobot, and the training interface can connect; GR00T can read and train on synthetic trajectories.
 
-**尚未证明**：生成轨迹优于真实或仿真数据；单条 Bridge 代表总体质量；GR00T、WAM 或真机成功率得到提升。
+**Not yet proven**: Generated trajectories outperform real or simulated data; a single Bridge sample represents overall quality; GR00T, WAM, or real-robot success rates improved.
 
-**建议插图**：使用“已证明 / 尚未证明”两栏，中间放一条明确的证据边界线；未完成的 rollout 指标用空白占位，不用虚构数字。
-
----
-
-## Slide 37A｜四层验收框架
-
-**页面类型**：分层质量门
-
-**标题**：数据合成的验收要从“能打开”逐层走到“能控制”
-
-**页面主张**：格式完整和训练可收敛只是前置条件，只有下游 rollout、鲁棒性和泛化通过，才能判断合成数据是否值得保留。
-
-**四层质量门**：
-
-1. **L0 数据完整性**：MP4、Parquet、任务文本、元数据、timestamp 和 episode 数量/边界一致
-2. **L1 轨迹一致性**：帧间视觉变化与 state/action 方向相符；动作无 NaN、越界或明显跳变；接触关系合理
-3. **L2 训练有效性**：DataLoader 可读取，shape/dtype/schema 对齐，梯度更新正常，checkpoint 可恢复
-4. **L3 控制有效性**：仿真/真机 rollout 成功率、鲁棒性、任务外泛化和真实部署表现达到目标
-
-**数据判定**：
-
-- 通过 L0–L2：可称为“可训练候选数据”，不能直接称为有效策略数据
-- 通过 L3：才有资格进入“下游收益”结论和混合比例决策
-- 任一层失败：保留失败类型，回流到清洗、重生成或采集策略
-
-**视觉要点（不超过 5 项）**：
-
-- 画四级阶梯或四道门，从完整性向控制有效性递进
-- 每层配一个检查对象：文件、曲线、DataLoader、rollout
-- 在 L2 与 L3 之间画粗边界线，标注“训练证据 ≠ 控制证据”
-- 右下角留白给后续 real-only / synthetic-only / mixed 对照结果
-
-**素材/证据**：
-
-- 最小 schema：`../evidence/schemas/lerobot_episode_minimum.json`
-- 质量门依据：`../manifests/claim-status.md`、`../manifests/artifacts.md`
-- 可执行检查入口：`../scripts/inspect_parquet.py`、`../scripts/check_manifests.py`
-
-**一句话带走**：前两层回答“数据有没有坏”，第三层回答“训练能不能跑”，第四层才回答“数据有没有用”。
+**Suggested figure**: Use “Proven / Not yet proven” two columns with a clear evidence boundary line in the middle; leave blank placeholders for unfinished rollout metrics—do not invent numbers.
 
 ---
 
-## Slide 38｜WAM 接口矩阵
+## Slide 37A｜Four-layer acceptance framework
 
-**页面类型**：原生表格
+**Page type**: Layered quality gates
 
-**标题**：WAM 是合成数据的潜在消费端，但仍需逐模型验证接口
+**Title**: Acceptance of data synthesis must climb from “can open” to “can control”
 
-| 模型 | 主要输入 | 动作接口 | 接入时先验证 |
+**Page claim**: Format completeness and training convergence are only prerequisites; only when downstream rollout, robustness, and generalization pass can one judge whether synthetic data is worth keeping.
+
+**Four quality-gate layers**:
+
+1. **L0 Data integrity**: MP4, Parquet, task text, metadata, timestamp, and episode counts/boundaries are consistent
+2. **L1 Trajectory consistency**: Frame-to-frame visual change matches state/action direction; actions have no NaN, out-of-range values, or clear jumps; contact relations are plausible
+3. **L2 Training validity**: DataLoader can read; shape/dtype/schema align; gradient updates are normal; checkpoints can resume
+4. **L3 Control validity**: Simulation / real-robot rollout success rate, robustness, out-of-task generalization, and real deployment performance meet targets
+
+**Data judgment**:
+
+- Pass L0–L2: may be called “trainable candidate data”; must not be called effective policy data
+- Pass L3: only then eligible for “downstream gain” conclusions and mix-ratio decisions
+- Fail any layer: keep the failure type and feed back into cleaning, regeneration, or collection strategy
+
+**Visual points (no more than 5)**:
+
+- Draw a four-step staircase or four gates progressing from integrity to control validity
+- Give each layer a check object: file, curve, DataLoader, rollout
+- Draw a thick boundary between L2 and L3 labeled “training evidence ≠ control evidence”
+- Leave space at the lower right for later real-only / synthetic-only / mixed control results
+
+**Assets / evidence**:
+
+- Minimal schema: `../evidence/schemas/lerobot_episode_minimum.json`
+- Quality-gate basis: `../manifests/claim-status.md`, `../manifests/artifacts.md`
+- Executable check entry points: `../scripts/inspect_parquet.py`, `../scripts/check_manifests.py`
+
+**One-line takeaway**: The first two layers answer “is the data broken”; the third answers “can training run”; the fourth answers “is the data useful.”
+
+---
+
+## Slide 38｜WAM interface matrix
+
+**Page type**: Native table
+
+**Title**: WAM is a potential consumer of synthetic data, but interfaces must still be verified model by model
+
+| Model | Main inputs | Action interface | Verify first when integrating |
 |---|---|---|---|
-| FastWAM | 视频表征 | 直接动作预测 | 帧数、特征层、动作窗口 |
-| LingBot-VA | 视觉、语言、状态 | 联合因果动作 | 状态字段、本体标签 |
-| Mimic-Video | Cosmos 特征 | 动作解码 | 特征接口、统计量 |
-| 统一验证 | DreamGen 轨迹 | 目标模型 schema | 加载 → 误差 → rollout |
+| FastWAM | Video representations | Direct action prediction | Frame count, feature layers, action window |
+| LingBot-VA | Vision, language, state | Joint causal action | State fields, embodiment tags |
+| Mimic-Video | Cosmos features | Action decoding | Feature interface, statistics |
+| Unified validation | DreamGen trajectories | Target-model schema | Load → error → rollout |
 
-**页面结论**：DreamGen 轨迹不是天然兼容所有 WAM，必须逐模型检查 schema。
+**Page conclusion**: DreamGen trajectories are not naturally compatible with every WAM; schema must be checked model by model.
 
-**建议插图**：表格下方留三步验证区：离线加载、动作误差、rollout；每一步预留后续实验结果位置。
-
----
-
-## Slide 39｜七点总结
-
-**页面类型**：总结页
-
-**标题**：总结：数据合成的核心是形成可验证的数据闭环
-
-**七点结论**：
-
-1. 数据合成的对象是可验证的具身轨迹，不只是视频。
-2. 它位于采集/数据工程与模型训练之间，并连接部署回流。
-3. 完整轨迹至少满足视觉、状态、语言、动作、时间五类契约。
-4. 动作维度由 embodiment 决定，手指、腿、腰和底盘不能被默认省略。
-5. 方法差异的核心是生成对象和动作监督来源，而不是画面是否逼真。
-6. 当前主流是“真实数据为锚点 + 仿真扩结构 + 世界模型补视觉”的混合路线。
-7. 最终评价必须回到 rollout 成功率、鲁棒性和泛化。
-
-**建议插图**：总结页用一条闭环箭头串起“真实数据 → 合成 → 质量门 → 训练 → rollout → 回流”，旁边只保留七条结论的关键词。
+**Suggested figure**: Under the table, leave a three-step validation area: offline load, action error, rollout; reserve space at each step for later experiment results.
 
 ---
 
-## Slide 40｜结束页
+## Slide 39｜Seven-point summary
 
-**页面类型**：结束页
+**Page type**: Summary page
 
-**标题**：Thanks
+**Title**: Summary: the core of data synthesis is forming a verifiable data closed loop
 
-**副标题**：具身智能数据合成方法调研
+**Seven conclusions**:
+
+1. The object of data synthesis is verifiable embodied trajectories, not video alone.
+2. It sits between collection / data engineering and model training, and connects deployment feedback.
+3. A full trajectory at least satisfies the five contracts: vision, state, language, action, and time.
+4. Action dimensionality is set by embodiment; fingers, legs, waist, and base must not be omitted by default.
+5. Method differences center on generated object and action-supervision source, not on whether frames look realistic.
+6. The current mainstream is a hybrid route of “real data as anchor + simulation for structure + world models for vision.”
+7. Final evaluation must return to rollout success rate, robustness, and generalization.
+
+**Suggested figure**: On the summary page, use one closed-loop arrow stringing “real data → synthesis → quality gates → training → rollout → feedback,” with only the keywords of the seven conclusions beside it.
 
 ---
 
-# 生成 PPT 时的统一约束
+## Slide 40｜Closing page
 
-1. 每页只保留一个主张，标题使用结论句，不使用内部工作口径。
-2. Part 1–2 控制在科普密度；Part 3 统一用“输入—模型—输出—动作来源—优势—风险—评价”解释方法；Part 4 明确区分已验证与待验证。
-3. 图片只作为证据或解释，不让图片替代链路文字；宽图使用全宽布局，不能缩成不可读的小图。
-4. DreamGen + IDM 的动作是伪动作；Cosmos Action-Conditioned Bridge 的动作来自真实 annotation；两者不能混称。
-5. GR00T loss 下降只证明训练过程可持续，不作为策略收益结论。
-6. 需要新增实验结果时，优先放在 Slide 31–35 的留白区域，不破坏前面的方法框架。
+**Page type**: Closing page
 
-# 总结口径
+**Title**: Thanks
 
-> 具身智能数据合成的核心不是生成更多视频，而是在统一的数据契约下，补齐真实数据难覆盖的任务、场景、本体和动作监督，并通过可执行性、训练加载和下游控制收益逐层验收。
+**Subtitle**: Survey of embodied AI data synthesis methods
 
-当前实测已经证明两类链路可以运行：
+---
 
-- DreamGen → IDM → LeRobot → GR00T：视频生成后由 IDM 补伪动作，再进入 VLA 训练；
-- Bridge 首帧 + 真实 action → Cosmos Action-Conditioned：动作来自真实轨迹，Cosmos 生成对应视觉未来。
+# Uniform constraints when generating the PPT
 
-当前尚未证明：合成轨迹优于真实或仿真数据，或已经带来 GR00T/WAM/真机成功率提升。这些结论必须由后续 rollout 和对照实验给出。
+1. Each page keeps a single claim; titles use conclusion sentences, not internal working jargon.
+2. Parts 1–2 stay at popularization density; Part 3 uniformly explains methods as “input—model—output—action source—strengths—risks—evaluation”; Part 4 clearly separates verified from pending.
+3. Images are evidence or explanation only; do not let images replace pipeline text; wide figures use full-width layout and must not be shrunk into unreadable thumbnails.
+4. DreamGen + IDM actions are pseudo-actions; Cosmos Action-Conditioned Bridge actions come from real annotation; the two must not be conflated.
+5. A GR00T loss drop only proves that training can continue; it is not a policy-gain conclusion.
+6. When new experiment results are needed, prefer the reserved whitespace on Slides 31–35; do not break the earlier method framework.
 
-# 素材目录
+# Summary framing
 
-PPT 图片素材统一位于：
+> The core of embodied AI data synthesis is not generating more video. It is, under a unified data contract, filling in tasks, scenes, embodiments, and action supervision that real data struggles to cover, and accepting results layer by layer through executability, training load, and downstream control gains.
+
+Current measured runs have proven that two pipelines can operate:
+
+- DreamGen → IDM → LeRobot → GR00T: after video generation, IDM fills in pseudo-actions, then enters VLA training;
+- Bridge first frame + real action → Cosmos Action-Conditioned: actions come from the real trajectory; Cosmos generates the corresponding visual future.
+
+Not yet proven: that synthetic trajectories outperform real or simulated data, or that GR00T / WAM / real-robot success rates have improved. Those conclusions must come from later rollouts and controlled experiments.
+
+# Asset directory
+
+PPT image assets live uniformly at:
 
 `$WORKSPACE/<local-path>`
 
-原始 PPT 回读稿：
+Original PPT read-back manuscript:
 
-[具身智能数据合成方法-正式汇报-v1.md]($WORKSPACE/具身智能数据合成方法-正式汇报-v1.md)
+[formal report v1 (historical local draft)]($WORKSPACE/embodied-data-synthesis-formal-report-v1.md)
 
-详细调研稿：
+Detailed research manuscript:
 
-[具身智能数据合成方法调研.md]($WORKSPACE/具身智能数据合成方法调研.md)
-
-
-
+[research survey (historical local draft)]($WORKSPACE/embodied-data-synthesis-research-survey.md)
