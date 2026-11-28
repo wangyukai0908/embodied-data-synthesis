@@ -1,11 +1,11 @@
-%% Slide 06 · 数据合成在具身产业链中的位置
+%% Slide 06 · Where data synthesis sits in the embodied AI industry chain
 flowchart LR
-    S1["① 机器人\n/ 仿真器"] --> S2["② 采集\n与遥操作"]
-    S2 --> S3["③ 清洗\n/ 格式化"]
-    S3 --> S4["④ 数据合成\n与扩充"]
-    S4 --> S5["⑤ VLA / 世界\n模型训练"]
-    S5 --> S6["⑥ 仿真\n与真机验证"]
-    S6 --> S7["⑦ 失败\n样本回流"]
+    S1["① Robot\n/ simulator"] --> S2["② Collection\n& teleoperation"]
+    S2 --> S3["③ Cleaning\n/ formatting"]
+    S3 --> S4["④ Data synthesis\n& augmentation"]
+    S4 --> S5["⑤ VLA / world\nmodel training"]
+    S5 --> S6["⑥ Simulation\n& real-robot validation"]
+    S6 --> S7["⑦ Failure\nsample feedback"]
     S7 -.-> S3
 
     style S1 fill:#F5FAFC,stroke:#526174,color:#172033

@@ -1,27 +1,27 @@
-%% GR00T 双系统 + 后训练 · 复用二版稿第 6 页与现有 training pipeline
+%% GR00T dual system + post-training · reused from deck v2 page 6 and existing training pipeline
 flowchart LR
-    subgraph IN["输入"]
+    subgraph IN["Input"]
         direction TB
-        IMG["多相机图像"]
-        LANG["语言指令"]
-        STATE["机器人状态"]
+        IMG["Multi-camera images"]
+        LANG["Language instruction"]
+        STATE["Robot state"]
     end
 
-    subgraph S2["System 2 · 理解"]
+    subgraph S2["System 2 · Understanding"]
         direction TB
-        VLM["VLM\n场景与任务语义"]
+        VLM["VLM\nscene & task semantics"]
     end
 
-    subgraph S1["System 1 · 动作"]
+    subgraph S1["System 1 · Action"]
         direction TB
         DIT["Action DiT\nFlow Matching"]
         CFG["DataConfig\nEmbodiment"]
     end
 
-    subgraph TRAIN["后训练（本次工程）"]
+    subgraph TRAIN["Post-training (this project)"]
         direction TB
         DATA[".data_idm\n126 episode"]
-        FT["微调\nLLM 冻结\n视觉+动作训练"]
+        FT["Fine-tune\nLLM frozen\nvision + action training"]
         CKPT["checkpoint 20k"]
     end
 
@@ -30,7 +30,7 @@ flowchart LR
     VLM --> DIT
     STATE --> DIT
     CFG --> DIT
-    DIT --> OUT["连续 action chunk"]
+    DIT --> OUT["Continuous action chunk"]
 
     DATA --> FT
     FT --> CKPT

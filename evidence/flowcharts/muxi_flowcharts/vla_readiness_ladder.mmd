@@ -1,9 +1,9 @@
-%% Slide 15 · 四层级：数据能否直接训练 VLA · 横向
+%% Slide 15 · Four levels: can data train a VLA directly · horizontal
 flowchart LR
-    L0["L0 · 只有视觉\n文本 + 首帧 → 视频\n无控制监督"]
-    L1["L1 · 动作条件视频\n真实 / 规划 action → 未来画面\n动作来自外部"]
-    L2["L2 · 伪动作轨迹\n视频 → IDM / latent action\n依赖本体适配"]
-    L3["L3 · 完整轨迹\n视觉 + 状态 + 语言 + 动作 + 时间\n可进入训练接口"]
+    L0["L0 · Vision only\ntext + first frame → video\nno control supervision"]
+    L1["L1 · Action-conditioned video\nreal / planned action → future frames\nactions from external source"]
+    L2["L2 · Pseudo-action trajectories\nvideo → IDM / latent action\ndepends on embodiment adaptation"]
+    L3["L3 · Full trajectories\nvision + state + language + action + time\nready for training interface"]
 
     L0 --> L1 --> L2 --> L3
 
